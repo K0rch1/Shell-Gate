@@ -13,3 +13,16 @@
 *.vpn
 *.pem
 *.ovpn
+*.secret
+*.raw
+*.iso
+*.efi
+*.deb
+*.tar.xz
+device
+device.pub
+profile.json
+profile-de.json
+authorized_keys
+__pycache__/
+.DS_Store?

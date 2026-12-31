@@ -1,0 +1,30 @@
+Acquire-By-Hash: yes
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Thu, 31 Dec 2026 18:16:06 +0000
+Valid-Until: Sat, 30 Jan 2027 18:16:06 UTC
+Description: Anthropic Claude Desktop (stable) package repository
+Label: Anthropic
+Origin: Anthropic
+Suite: stable
+MD5Sum:
+ 7de99f51fe0d76f37c53487607cf8890            98350 main/binary-amd64/Packages
+ 78939c7a392852820a4d332c0adaef85            10796 main/binary-amd64/Packages.gz
+ 8dd752dde67635f0d800b93fc46f49f9            99430 main/binary-arm64/Packages
+ 58971d3da53a34b600d6631ed4cdbb69            10834 main/binary-arm64/Packages.gz
+SHA1:
+ 98a2c0a3d76929d1425a4e47f891d84083b176e9            98350 main/binary-amd64/Packages
+ 40bfd35d02add22e974ca82b29192fabbf97e9a7            10796 main/binary-amd64/Packages.gz
+ 6bdfd07ca0a5c76943753a7a261736c06c8291ab            99430 main/binary-arm64/Packages
+ 7f525e3b8db7e0601c07ff4b91490cf1505755e0            10834 main/binary-arm64/Packages.gz
+SHA256:
+ d31dd3e3174558b6c8724b479ffe7ceb5105a0ac0edafcb03fa489ae2125a96c            98350 main/binary-amd64/Packages
+ caa8d5c56c1437ea47d4447661e40bce621c38d56b8a795aa46bd415bec79981            10796 main/binary-amd64/Packages.gz
+ 5a98a44daa178597b5c65fff8eb7129a3e9effd0d4de7868772ce8d22afd5e9f            99430 main/binary-arm64/Packages
+ 946d32eecee79100aa487596090d99404e103ea0e4e0f4b0c2920c8c26099791            10834 main/binary-arm64/Packages.gz
+SHA512:
+ fe0bd1596e1fa0a1ce47817606ab8940d954e171fa7a0521b035cd4c599af2e5d4f5e617d16a95c6d4ed34c0c2b74a36032777441a1dcec1aac2b6c270a46f59            98350 main/binary-amd64/Packages
+ 6f7064f00c373f798d30218b0d254c013b83b10d0849212cb59a1b52dd53cfaa64c5fb74424e7d9e7c8a2aa720111a12d2960a75729ed5e7304c15911b2f5550            10796 main/binary-amd64/Packages.gz
+ 88a56586007d60594a4f7241258547142cfd7e13d06d3b2342ff4701bd6a939bcdc8128cb90febd15943cc03ff89eaccf7159d401c251c75e83819074b379c62            99430 main/binary-arm64/Packages
+ 85c9b0157d241acb12e8c4273b2c83c2f89aa136530ab4bb39305759e4b35c46c4de932dfe285b2ee8ff0e3083ccc00eb727636351fbfc6bf954cdc9ed33377f            10834 main/binary-arm64/Packages.gz

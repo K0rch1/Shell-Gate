@@ -1,0 +1,17 @@
+{
+  "policies": {
+    "DontCheckDefaultBrowser": true,
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "Proxy": {
+      "Mode": "manual",
+      "Locked": true,
+      "HTTPProxy": "127.0.0.1:8765",
+      "SSLProxy": "127.0.0.1:8765",
+      "Passthrough": "localhost, 127.0.0.1, ::1"
+    }
+  }
+}

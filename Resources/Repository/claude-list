@@ -1,0 +1,1709 @@
+Package: claude-desktop
+Version: 1.17180.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 481412
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.17180.0_arm64.deb
+Size: 135761808
+MD5sum: 52d885bb0ca648e5bbb33d1eb8b02306
+SHA1: a9bf75f0449a8e8c000e2ff3fd4cbbd25dd54f58
+SHA256: d7bfdbbacb85df1d2d3366479bfe2e2579b6247ccf16b6bc02518cb99ed26820
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.17282.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 483736
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.17282.0_arm64.deb
+Size: 136566848
+MD5sum: 1ff64ee79026e32b473e572bb3c139b7
+SHA1: 54882c1a9bbf1fe3b7bff4f4a64b1c3ab031449a
+SHA256: edb5367f07622410cecd997730ca2064cf6a2868673467a07f305a5a507bf65b
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.17377.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 483785
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.17377.0_arm64.deb
+Size: 136557372
+MD5sum: 277ae877bcafdc9923522d0d102602ef
+SHA1: 72ca95ca542228f78097866031ce0c5775351ba1
+SHA256: 4759acf19b6ac981fbae5cd1c25a828ee9c6e95cfa9ea4cb8c9ccd7c2fc53871
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.17377.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 483789
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.17377.1_arm64.deb
+Size: 136576696
+MD5sum: e2f28f6233e5e33b92ae8c90580168f7
+SHA1: 9e11973f66d537389f6473a4b563c7a264b3481d
+SHA256: 658acbff14bd9c35d795ede46f097fca79d433ac4af792cdd6486acd3adc6f2e
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.17377.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 483788
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.17377.2_arm64.deb
+Size: 136553984
+MD5sum: 837f2a4083028b11f55a0f5e9a615906
+SHA1: 71af09ea8b766f8efd773a670f19099855669c77
+SHA256: c9e7e56f7a96bd360b8198e954357c73bc227e1b78c88a7a05654153d20258dd
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.18286.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 486786
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.18286.0_arm64.deb
+Size: 136852412
+MD5sum: e7d353f80a90fc9d73fc9421e2a95e92
+SHA1: fc40bb397448803b5f7a9335bf2efdde8c973e1b
+SHA256: 4820b989a9e4333956b6cbeaee2732dd2b49904fba540b472963c8003c8086c7
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.18286.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 486736
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.18286.2_arm64.deb
+Size: 136837012
+MD5sum: 9d471c505610fd09b7454a4233746211
+SHA1: 37389460e55ca56b5b8431c1f68fca50d0459198
+SHA256: 38c65a1226dccc75a6b2418b9d4c064f4f9dc5331f89608aedd554d87d529ba3
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.19367.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 488159
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.19367.0_arm64.deb
+Size: 137657908
+MD5sum: a5825db3152dc49e327bb5b05f75c0c1
+SHA1: 3bb68545edca94b21cd590b14fb4d8ea61ee4174
+SHA256: 98ab0e9e2cf3ecae073a38d81ecabd2b85c7e7fe319cf72df575642915045a83
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.20186.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 514583
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.20186.1_arm64.deb
+Size: 157674032
+MD5sum: bc45a7ec2fdadae8647bc8c36a3bc2d5
+SHA1: b568b7553434f4dfc219b3f79c1a372186896a86
+SHA256: fd688800f0da8b098850c96af85862bd2949fd854e96987800fe17c12fab7f14
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.20186.7
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 514561
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.20186.7_arm64.deb
+Size: 157654632
+MD5sum: d8449bf022109ae5350d28ac36ada8b5
+SHA1: 14c672ce89cbab3ef9821c4a6cf5b8007c265401
+SHA256: a43b3253ca31321bc3c05d9a8e887a314cdcae6d1764a105bf9de330910909aa
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.20186.9
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 514578
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.20186.9_arm64.deb
+Size: 157682820
+MD5sum: 40e503cb342166fa38127f9fb29b8baf
+SHA1: 2195527130b92c08c8c6b5e6553b6b9d02022a7d
+SHA256: 7bdcfb0351915988ad39586fc74adcfb180003c40d8a8d13eefffd106eab20b4
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.21459.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 517181
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.21459.0_arm64.deb
+Size: 158206356
+MD5sum: a52fae4859174a43d67cc3f192aea164
+SHA1: 944ff361cd7ba0a8b87360bb9f996c4862543117
+SHA256: a97d3794202807316e0f5c4cd645be3cc1d6e4466fdca216ce472431c58d3577
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.21459.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 517527
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.21459.1_arm64.deb
+Size: 158186352
+MD5sum: dabb40a5cf3a102623fc2b2fbf0bb73c
+SHA1: 739c5ae1b47c617a03448fa099d4575fb6a45b89
+SHA256: e05891771c54b52b5beef24f4199c5131cbfef66acdaf079603707064d8b9777
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.21459.3
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 517550
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.21459.3_arm64.deb
+Size: 158168428
+MD5sum: 894d5595ebca65846f14aad6bb12aa9f
+SHA1: 4412a310148bcae5927535c52c0e70618f837206
+SHA256: 9994ce03330c9cacf3c22f91a5994d34c9b6e5db86264430fbb7cf76645c3ca5
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.22209.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 519967
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.22209.0_arm64.deb
+Size: 158507044
+MD5sum: abf88faea840314394fc0525a1a4d49b
+SHA1: ba9c4c084a5b90d9786a42006cf977aff507c2a7
+SHA256: 7323fe6c3ab6b7078e81a9bf0200806e3486e73bc5873420ee9d26f10b66e1e9
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.22209.3
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 520050
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.22209.3_arm64.deb
+Size: 158454484
+MD5sum: 653a109d6742706c180d96a8084240f5
+SHA1: c2f8f147c8d64c14fcbba4665c8b71d2a89ffdc0
+SHA256: 55ccb478b22d71b46e669582e7ae4d6f44fc6dff0b3d515a9163049dab4034b2
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.24012.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 522328
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.24012.0_arm64.deb
+Size: 159152036
+MD5sum: 19874c3a2f983ef303ee928414d5a4ed
+SHA1: ffa55fd83b78ddec9890758717f00f9a46e8904c
+SHA256: 37dd5dc1b0bfcb3192561acbd33cb59037806fe9b95221a3ddf38244203196f1
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.24012.9
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 521722
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.24012.9_arm64.deb
+Size: 159070744
+MD5sum: 117c88b714eb591453194c904146a2c2
+SHA1: 461aadbd8829f9140ed118023c769b1bd046ee85
+SHA256: 1a9be177b063365b92e522fedd19c87daf6ebc92a9f71121bdff729e27de408c
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.24012.11
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 521672
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.24012.11_arm64.deb
+Size: 158984688
+MD5sum: fa698b4f07d13ee14fe2f3986f8230b1
+SHA1: 8be24a51f01acf312340e3774f7d0f3da9d81000
+SHA256: 896185e6951faf11152cbdf6121cc95f993302baa85077dafe158c21405175d9
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.25927.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 541379
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.25927.0_arm64.deb
+Size: 163352808
+MD5sum: 383eeb5cb01e2bbd68604b612b81e5a1
+SHA1: 37f25905c83049c316d700a1ce95cf8ea1c54af4
+SHA256: 9582afba88a74d715009e5b6eb0408ced615f5ea3bfb47fbd98603a2a7cd4ba4
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.26832.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 542295
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.26832.0_arm64.deb
+Size: 163828752
+MD5sum: 857a1e2f8aabbce770ba8118ccf7f869
+SHA1: 73a65871350e9433c02f65eea31100d2f7f29b69
+SHA256: c2810fd68b2410f8326e80a45573d2f3e7bcd51aaf810d9ae92d3c0978a1d553
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.28929.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 545303
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.28929.0_arm64.deb
+Size: 164372324
+MD5sum: 1b004debf319df87e57bf67f3470713c
+SHA1: 20171b91959bd9a5d2f94539f8f51e248b3cd012
+SHA256: 7a5b8bd5fcda0a6b1a6b3711e0142704662e44938a94683068fd90c398c7394d
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.30096.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 546366
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.30096.1_arm64.deb
+Size: 164573252
+MD5sum: 1e13147fa6c97911ae82bbd360d59854
+SHA1: 7554b4edcb9e7ba48ba416a471babc04f7c1cbf5
+SHA256: 16949f5c06387806bd01eb1b2b402af8ed515d37e4ffc6f2d6aae5808af873c8
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.30096.5
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 546370
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.30096.5_arm64.deb
+Size: 164660336
+MD5sum: b7d90adef090454c599cdd4398d53671
+SHA1: 08aba79226be29fa4b370d4fe88bf108a64a1daf
+SHA256: 9de0fbb5300d80bbf91dc7e4a4d066bfd6bead3830a0d7ae6c8b0a8529cf59ea
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.32352.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 545495
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.32352.0_arm64.deb
+Size: 164377756
+MD5sum: facda42d4b3dc009b3ffbe8bba644b44
+SHA1: 90982c1b6c9fbc136ccf6c03ce1b250e43233431
+SHA256: b0a2de64c5e947f0679249e545f9c7aea8a9e7b23abf6ed8271faa9e5fbe9a41
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.32352.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 545495
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.32352.1_arm64.deb
+Size: 164271352
+MD5sum: 65d8fcdc56b68018a600b0e1053e17ba
+SHA1: 9ca5f7310a05e8e944e9632416ddc64d6165ff22
+SHA256: aa45e5f784000bc2995c6ae511a89ad3b7d9e0d63baeda2563faecd5a8850906
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.32885.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 539038
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.32885.1_arm64.deb
+Size: 163836340
+MD5sum: d9acc18d9b213cc6bd63f5d5051acf0f
+SHA1: 61d74e369a37eb6537fc5b775ad0fb8973e84418
+SHA256: 5da381569c5b09cacfc83c992920181207ca45fd1270e20654dd7bb21c5d8552
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.34493.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 539230
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.34493.0_arm64.deb
+Size: 151306884
+MD5sum: 9bb06f4dbce354fd8229ac39588187a9
+SHA1: 9624dc3affa674187b1a012df76867c7a7118caa
+SHA256: 447e76cade24610b20af30197a12c74c53b12591a93336ce292f6470ba016423
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.34493.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 539256
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.34493.1_arm64.deb
+Size: 151314572
+MD5sum: 54ac7f49b86d286f0cc3be5c131a6d46
+SHA1: edbaf65a9d68a1cac058e56cc9405bdff4c512b3
+SHA256: a41ae6446192a1b8a95d570c7029d317139a30c562c9f4e8b675b905be52a010
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.37937.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 559129
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.37937.0_arm64.deb
+Size: 158281612
+MD5sum: 532e39d32a4cf07b4af1d0df7c383fa3
+SHA1: 4af866d3499fef76636b1b2bfb6d88ca6daad658
+SHA256: 4692650355c47a082f64e778f9f2fd34aebdb3fa8ab943bd29ca33df57761fd6
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.37937.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 559203
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.37937.1_arm64.deb
+Size: 158172624
+MD5sum: 4d523589967e1ce701859dbcd671c307
+SHA1: e4fc56829f4e6e7beba0ff375cc518af95aec7d1
+SHA256: c1482c394d2f3ef41cc37a11391f99980b58eeb5b5389152499c3874789a07f7
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.37937.3
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 559116
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.37937.3_arm64.deb
+Size: 158251808
+MD5sum: bc18c2baf4946e000eb1aeffb4a17792
+SHA1: 80fdade2f976691adb3cae2d397cc9d8494c699b
+SHA256: 9e07c114d442b6468126a778594e36d43d030f97e31184b8ef98154d09c0b85d
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.40609.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 566845
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.40609.0_arm64.deb
+Size: 159481816
+MD5sum: cf4b42a1cb6b2ebce5749b7297e2d4f1
+SHA1: b83fb50bbf4849dbddb272a36712e3813e0220bf
+SHA256: c97e1aa0cd49437054b161bced1fea2ebfae60453e616d5b73524a9146421773
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.40609.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 567001
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.40609.1_arm64.deb
+Size: 159552516
+MD5sum: d7142e4791467c2a4b6f3405fca70e67
+SHA1: 2665a2c5e7345c5d1073abac4ce4baca9ed165a5
+SHA256: 493ccc06030c5dbb225add135823385d8cfb400a5922704de377ea8f55b39c40
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.44121.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 571302
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.44121.2_arm64.deb
+Size: 160946104
+MD5sum: 655999faea89b2952fc71268a1f255ab
+SHA1: 1511a20d2823795e64ce31c9a99f1cd987b0d6ab
+SHA256: 7d4edb92fb880f999079602e1b7d6553afeed70fd679e5ee16d98dbbf5203703
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.46388.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 575906
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.46388.2_arm64.deb
+Size: 161542836
+MD5sum: afcea617b93cd0b4a0551a263c32047c
+SHA1: 8967b87f50bb9b0b1caaa211b1d33ae3d616e65e
+SHA256: b944a2154528815bb476bfb1e7091f8a3e329b3c67f6c11de8d41668a603bd9e
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.49585.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 550620
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.49585.0_arm64.deb
+Size: 163904864
+MD5sum: 75dc935a8ed2ed190d3d2293acf50db0
+SHA1: 77db7d47b1fbac3969c6417cc9fccc17c9131b0a
+SHA256: 8a3ae3e007c36a213a16b1b5394e3a0c836baf0cf88a08491e8202952ae27020
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.52386.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 555225
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.52386.0_arm64.deb
+Size: 165674372
+MD5sum: 41843f1cb1bb2c3d9fed118571d12d9e
+SHA1: 0fefdb784be08c6e7f81cb4a1835e4dbfa15c83f
+SHA256: 71c7d32a8edee57870db54f59a455bd05f92b2e18b45a1510b6ca9099ebd77d7
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.52386.3
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 555297
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.52386.3_arm64.deb
+Size: 165580736
+MD5sum: 15359b1906692ae71bf44113e66aaa84
+SHA1: d618b0341b93a33e6f55dc6d3bd0ff5bd3f28f79
+SHA256: 3396045604b019581621b07865571609dd6fcb7340a2e9328ef031685d2822fb
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 1.52386.6
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 555330
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | kwalletd6 | kwalletd5, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_1.52386.6_arm64.deb
+Size: 165742584
+MD5sum: 9fb571c8e0ec50f7607a3a3730f4a566
+SHA1: f88c48381d56f84eaea520a003623bc17f977172
+SHA256: 882f4a52a86b07ecff989d8db87c5ec292d43f21d0a6557d3e8b01e113b18190
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.110.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 560339
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.110.0_arm64.deb
+Size: 166180684
+MD5sum: af2423064c45a12a24dabe088f419692
+SHA1: 843e19935bce79c499d295940cc50800659bdd11
+SHA256: de9f24034f33dcadc53bedee92da6604e2c9268497ebff5447fedc092c884e71
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.110.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 560342
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.110.1_arm64.deb
+Size: 166204920
+MD5sum: 3922ec7db15bd5f8d4f4484227207d8a
+SHA1: cac1c30c9c592eec759fa9b45d6d9f22e1e2f546
+SHA256: 2bbcd7bd9807417335290621d950f0b8a7b884e19724122bd4a6e40a63a81495
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.2553.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 563555
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.2553.0_arm64.deb
+Size: 166835364
+MD5sum: 6523dc7ccffdfd1ae24cd98e43ef28b3
+SHA1: cc02453739761c1f8405a298065aec1701fad69e
+SHA256: 43af9d4e75c2c2675c0431a0a3ec86acc7ba770dae50e6efad42aaab0fd8d3b4
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.2553.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 563570
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.2553.1_arm64.deb
+Size: 166755520
+MD5sum: 7e4bcf407ff912d3bbe3f6ce77ce5763
+SHA1: 31e6116b0f85576f50ae43f98ea426ab7bf2f8a6
+SHA256: 0003a6f9605a210f03c38670d62cd59c71153c2702aa4427e4cabe2e2e5f3390
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.2553.13
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 563616
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.2553.13_arm64.deb
+Size: 166949200
+MD5sum: 32e48ceceee03c67fe2542668ee71563
+SHA1: 9191c366550534a4bbf49230545656ad618fe64d
+SHA256: fdbd9c9809f4b31478ab21e051ffc2be98955ea72f17a54a8420115c663cb3a7
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.7032.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 572265
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.7032.0_arm64.deb
+Size: 168511612
+MD5sum: c40f0400a66eb9bd126360bc303fd9c5
+SHA1: 1c53a7513f94aafa2cde2caf6fde844cab61063c
+SHA256: 6dca79fa4c8b65267780b5460c627159852e2dfa2ad011d03a0488f7bf226ec3
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.9939.4
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 574569
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.9939.4_arm64.deb
+Size: 169020924
+MD5sum: b462718dac24d2e9e306f872805f1dea
+SHA1: 7ed556b565ad0d9dca61692a80f466e653c486ec
+SHA256: 108ed79ea164b08c4fa0bb4387deef4779957b3f0f9b2d9898e359f363ebf1bc
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.19675.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 585019
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.19675.1_arm64.deb
+Size: 172645996
+MD5sum: e770fe1fc0ba7292ce080e70dc3094b2
+SHA1: 40298e854b45496399aa9908ba55287ca2d6659e
+SHA256: 681d122ae97d0eb302f0e6d92c7f232847064bb01746458dc50a2c095a40ed12
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.26454.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 589746
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.26454.0_arm64.deb
+Size: 173422464
+MD5sum: dce1cd9283db29750e22ffecc2a0edbf
+SHA1: 75f3a8ed6c82c9947d7fae57777628ad3e1f921c
+SHA256: 01bdff873d3ce37b4dcc56cd2dfbc4711b9c8f9abce479e75a52f946a083d981
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.26454.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 589715
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.26454.2_arm64.deb
+Size: 173399876
+MD5sum: 7c688f00d3bcb6d172082fd8bb1748d2
+SHA1: aaa9f4362b9dde3329f5ec80b4eec18597102e82
+SHA256: 30b2f854d7cc4422b43e8f39f07573c87f7981605197766262d88153c7e9938b
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.31226.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 592186
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.31226.0_arm64.deb
+Size: 174124196
+MD5sum: 13e1e87eeed8d45d1b67e6e1c689bde6
+SHA1: 51fd45f56e3cff2dd8a983c20bc1d99c21656e2f
+SHA256: 06797cc89cf369809235a4095b877af05931e5df48bc9907d318fb513ae75b05
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.31226.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 592113
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.31226.1_arm64.deb
+Size: 174060344
+MD5sum: 40b05425f5af749bb0e270012fe7c640
+SHA1: 288928af42fd031b363969ea7650d2636f4ec50f
+SHA256: d2f57a38ffc73cfda660f8772a5f8bada05e6d74399948a268c6f5d53593ee8f
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.37337.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 599059
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.37337.1_arm64.deb
+Size: 175453932
+MD5sum: 024254f27362e1e308bd69d3e4ca549b
+SHA1: fda8aa916748d759d4c19b83d5dd8b8873987121
+SHA256: ad6f1da2a114215d2a73c53c1a99681f9c0bbe148b92f906d635b2efed835cdc
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.42304.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 604146
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.42304.0_arm64.deb
+Size: 176002208
+MD5sum: c134d926dbf046934ef3a65fb34985bb
+SHA1: 6ccd6589dba9cc70d2c35e090cc6f48e8eaa4aad
+SHA256: 8fb3c4203e53882f037acc822f350c7d3da66cd691e39b98aeed4d66d7328648
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 2.42304.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 604160
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_2.42304.2_arm64.deb
+Size: 176263728
+MD5sum: 736de1f5b340f79766f833a5fd59dd56
+SHA1: eeeb42fab6e76f833de737cae2dd784b2a6464fe
+SHA256: 00fb8564ca156086b11d32f06bb9a5774ef1084f4632d015f648dc25b7fe3ebb
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.1623.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 616812
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.1623.0_arm64.deb
+Size: 180096376
+MD5sum: b1ab9c3c826c6a532eca115904c43bd3
+SHA1: 3af5790ce30cb5600fc492f8c31764d03fcd69b9
+SHA256: a6e18ed06b48e0af2acd08f4837c2695a4cc027e31a82891a651b486a4a0e55c
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.1623.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 616823
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.1623.1_arm64.deb
+Size: 180110136
+MD5sum: bced759688b84586904c206730a11f88
+SHA1: 22aba8422ea253ac3aa48b7dee88fe4046d194c6
+SHA256: 8231db266ce586f452e7c310f6e571814d58cd3a3c89c88f02646512411ce2c1
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.1623.3
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 616872
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.1623.3_arm64.deb
+Size: 179892628
+MD5sum: 2bb6953f8d70e1fbd32e40ad51868fca
+SHA1: f7639575213bf21f96894eb821391511c0f6688b
+SHA256: 81845cf3bb94dce85815b04564877e868ed76c594cffe24c42df380f90b53fea
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.1623.4
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 616868
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.1623.4_arm64.deb
+Size: 180034604
+MD5sum: edd4bfaef0c91b04b8ab430cd4a7da68
+SHA1: a9276072d0bbb9506606a3b91dd92acc1c1ce33f
+SHA256: 2d8b357a1bedbef7094e3fb170380bea63b7ef57c81f9f7ce6d5408698458c7f
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.6556.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 599072
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.6556.1_arm64.deb
+Size: 162572656
+MD5sum: 1521f74911cccec8583790daefecf450
+SHA1: 4cf217a39133dcdfa43a454281775236e7837c01
+SHA256: 488aff13fa0488c70cae41280f2d84827e1dc092e3082fb987554da2de06dcda
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 3.6556.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 599074
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_3.6556.2_arm64.deb
+Size: 162498856
+MD5sum: f8947099eceb813aee35524c534ef642
+SHA1: 527547b638da09cd027e3e5249de81b62f4c3cb1
+SHA256: 5b70aeb6bb335b3d4684ed106ad68c7da44ff3aa47ff8db2fefe55bde810c10b
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 4.29.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 604707
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_4.29.0_arm64.deb
+Size: 161203940
+MD5sum: c41e943eed65e34f5bcb7769fac10da0
+SHA1: 6319d7ec813f0ce0927854bc7e72c22fcebdcc15
+SHA256: 978815b8110944805b50cf0dbeb9fde3ebd361c5b85fdec9dd741980545d10b0
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 4.4212.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 607862
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_4.4212.0_arm64.deb
+Size: 161828008
+MD5sum: b2bcfc5493845c784bb2ff5d2f403101
+SHA1: 3c2f62fadc0c4e567ab6691dade35ed548e19b84
+SHA256: 7022dc56de30e0beb7fa0a7dc84e09aa00d7f9d4e1b7f93043b32baf75a2f6d8
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 4.16336.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 634299
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_4.16336.0_arm64.deb
+Size: 169857540
+MD5sum: d5084801d4c825a2b65b5e0f85c09ea4
+SHA1: 7558d923a1a7a6659a7276d981d7c9c1b52c0dcd
+SHA256: cb84f992fe3751694b3ae4fa562407fd925db0b74d14a3cdd9bfa1a3649b3543
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 4.23118.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 639604
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_4.23118.0_arm64.deb
+Size: 172109316
+MD5sum: 5f2ab4e8b6c4c0ea112dbb8d6e26cc4e
+SHA1: 3a5804d25669f38cc5e052ac19dcb286a3010cee
+SHA256: b4c04e08338b321f5c02543ab6be819cbb9f38ef051a3e7d8ffdc5b4d5248ea4
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 4.23118.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 639763
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_4.23118.1_arm64.deb
+Size: 172219280
+MD5sum: c072d342fb1af54b33bb1d424b48c6a3
+SHA1: 8e88e23a26ba8ffbf7165714cafd61382c104f2d
+SHA256: c31ccfad22540f613681a3b7f0b5e6b9a0f1ec489229a1de6e9eaf5b705bd767
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 5.1231.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 637220
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_5.1231.0_arm64.deb
+Size: 175018000
+MD5sum: b8fd2e36408456bbc0c5a715887ff5c2
+SHA1: 4f155d5b46b987bc43ee1f45c02c1a2ebc77bd53
+SHA256: 8ee0a9300617248793297f56fe1676c7f9d07a977b1655126089630e4c2c77cd
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 5.1231.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 637221
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_5.1231.2_arm64.deb
+Size: 174966760
+MD5sum: b1ee07704c3753672333c5d0d083d3b4
+SHA1: 166b115316e86170e34bf2cfab3c5d5c0ff65733
+SHA256: d7a0144e6946975e6c5f33a48db08cbe08bccda04bdb19cf2254aa690bce25c1
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 5.11492.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 641913
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_5.11492.0_arm64.deb
+Size: 175763624
+MD5sum: a9c5c8b5bcba202a97fbf47dce84f0df
+SHA1: e9f79866a8fd756d6db31d20bc2ec15ba4a1add0
+SHA256: 0705809bfc8c72877aab551cca99b2ff8632849897f47144096c6f18ad3848cf
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 5.11492.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 641990
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_5.11492.2_arm64.deb
+Size: 175783688
+MD5sum: b760a11dc0bdbe12ff49de74bba00826
+SHA1: efd40ea9533c8529c602059de7ef8887c403f20f
+SHA256: 208b637e951f53d4621d6edc1598c21bda664602ed409ad37b6735021be9840e
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 5.11492.5
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 642209
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_5.11492.5_arm64.deb
+Size: 175866448
+MD5sum: cef04ef80c64849f2354a1b1c94fc1b6
+SHA1: d7ed10a518a7cb842c8ae44a0f57b833cbd1928c
+SHA256: fe6cd8a70f96b96eb4e6b647300cfaee6aaff4ce133a0fbbe11c2cdb775f5a6a
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 6.28899.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 670878
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_6.28899.2_arm64.deb
+Size: 184424940
+MD5sum: f9af1873abb756127f21e11df84dcf10
+SHA1: 81d92f2da8613c0e6ec5e465ba56b64b24e68ac9
+SHA256: 7ec2a354ecb8bafae3e3ccafe620144232b7429b216ab59a05a0d6cc340f1455
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 6.28899.6
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 670798
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_6.28899.6_arm64.deb
+Size: 184303444
+MD5sum: 725c996258ff9f1036876c9edc1ef054
+SHA1: fdebda13f4320787bb219bfad3a84f96b926ec1e
+SHA256: 239c20d218456cacc656d48382fd59116325ac679aa4e476377af1456ac85715
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 18.19841.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 684287
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_18.19841.1_arm64.deb
+Size: 187676588
+MD5sum: f58daafd4a7bb7346d14f4984f56a083
+SHA1: 1d18d3aa9ea523e9f77adb76db6311801f093548
+SHA256: de34b3e8dd742813d353bf847ff6eee150e479f7f08c12f8f69917c909c5521b
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 18.35363.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 685790
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_18.35363.2_arm64.deb
+Size: 187960032
+MD5sum: 84b7a8fdebc9860d104c8d67764db92e
+SHA1: 2f4915075bb28ea0c9de14167ca15d615966c080
+SHA256: 78c94bee0a4a305dccc7eaef58f746c52f2d3db9631105e335d509a6973915c9
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 18.57950.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 713952
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_18.57950.1_arm64.deb
+Size: 196524340
+MD5sum: d4ab1664395b772b35ec7c8128f0df56
+SHA1: 7205d28e614ade6d2da2acb655d200271fcd74b7
+SHA256: ca6cedbe918728f41c120da8afdd3d790dfdfbcc3d7f29fd97858f8d4e954c3e
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 18.57950.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 713758
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_18.57950.2_arm64.deb
+Size: 196620788
+MD5sum: aa9825d1a8302072b07460402d426ce1
+SHA1: be59ab7de48a6d0c5b6b7e48f72194d3a7d7a45b
+SHA256: 31e3682f1c9a5ec2eb8f299c0ea2c36787c7522f10679a0d7f8e354abb4e215f
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.9903.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 718943
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.9903.0_arm64.deb
+Size: 196609364
+MD5sum: 9e4d0114b2ebe8c71b6c64f05b0aa964
+SHA1: 3fdeb1ba97af1e933714ce367d003a45a57e6a11
+SHA256: 9bcb6ad8c8b1b29314c18665cf85930ae09ff22c95c5d903248b872f6f3b1eab
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.9903.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 718982
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.9903.1_arm64.deb
+Size: 196548056
+MD5sum: c063eaf0e105110922f07114032088ea
+SHA1: 0899928ea82662a605fcb5b6c2ed9a793f25a622
+SHA256: 7bf6ae490c122f41d1ee5a7af7d4c035e87c44eebe346baab8e19bc2153194c0
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.28495.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 695111
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.28495.1_arm64.deb
+Size: 192245748
+MD5sum: eb57582b60938c4e27d5c41343232c5f
+SHA1: 1aa66d0d9ce96ddf475427a16d487b4ca611d9fb
+SHA256: a86f623df99609d518b9bb9faa5b306c3af6e7f6aaf6708650a7d3ce5b52224b
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.39161.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 707760
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.39161.1_arm64.deb
+Size: 196068304
+MD5sum: 32b1a813012628cfafee023a1fa87fd5
+SHA1: 9263745c48e1f06276cec45e789981fd05fbf9c4
+SHA256: 44502ea206a4413e3e0c6d0ebeb39ef965d5c13b424e39b287615bded08ef956
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.39161.4
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 707917
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.39161.4_arm64.deb
+Size: 196149360
+MD5sum: 0e5b46a8c635f6a454138047a5508bdb
+SHA1: fbe4bc3ad550b62265cc7ed680e4f475ff7ff8a6
+SHA256: fa8e899133d9e52571f5feb9e8982fa92151b600947d5c7e4ee49bb0b1d49cf5
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.39161.7
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 708202
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.39161.7_arm64.deb
+Size: 196221640
+MD5sum: 05347b83cbf8532be382931d8a140e6b
+SHA1: 8d7c34f26e2d1e3d1995381e8b43a41f2f5815a8
+SHA256: 6bc863db5da0664feb3811e27d04a9afe6ae617d3ed7516b092d773bc7d44ac7
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.56994.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 658034
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.56994.1_arm64.deb
+Size: 178151816
+MD5sum: 25e3c6d35a475e65d00e7563e3e566e6
+SHA1: aaa427e8b11f93eccd783fc6a7cd2e3ba4d36b0d
+SHA256: 1d48503d285e4327775e5caf5b402f8f0fa7137ecf260ba12174ad8628b86427
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 20.3155.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 678394
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_20.3155.1_arm64.deb
+Size: 182859596
+MD5sum: 1f81492ca36d0f6982076ad4dbe0175b
+SHA1: 3240a425c7904a8e12e10c709103971ae5906086
+SHA256: 720978eb8ae541f20a95afa235dabae9e5bda75112775bf9db9ff207949ca948
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 19.39161.8
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 707277
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_19.39161.8_arm64.deb
+Size: 195699056
+MD5sum: 69580a85e7669470aee0bca094d47a1d
+SHA1: fc2268798306dd78168d6f8f67cce76e1193cc22
+SHA256: 75175191ef4f350efb50359138e8363694c6bb65e745f6c1f39f0bb56a987210
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 20.3155.2
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 677951
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_20.3155.2_arm64.deb
+Size: 182428032
+MD5sum: 683435602b93f01a91d3662ba1e5ab6e
+SHA1: a34a08833119ea320b08232b5d001c1fd2d881e7
+SHA256: 0f4e299dbffd9cec7bc96be3cdfdbe4f0576fa1e24559f30caa27ff7ddb3ce67
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 20.10192.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 687459
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_20.10192.0_arm64.deb
+Size: 190103288
+MD5sum: 6fe8b24e8ceb160898e45261231295a1
+SHA1: 40a9b2e8015a9d87cc083d7a92029f5cfabdfe02
+SHA256: 6c78539db1566d2282727a2847f2619bd8dda26dc85a33342d65765a0cc9eb84
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 20.10192.1
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 687456
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_20.10192.1_arm64.deb
+Size: 190068276
+MD5sum: 788e1ce16dcb6738377795694f685a6b
+SHA1: 10e2ae984c4afe830c27c2ff9a66c5b18908b946
+SHA256: 742553fe4c8b27408a54ab02e5e0366e8a3e135188966396da9e48cf98f4273e
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai
+
+Package: claude-desktop
+Version: 20.12914.0
+Architecture: arm64
+Maintainer: Anthropic PBC <support@anthropic.com>
+Installed-Size: 690183
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-arm, qemu-efi-aarch64, virtiofsd
+Suggests: gnome-keyring, lsb-release
+Filename: pool/main/c/claude-desktop/claude-desktop_20.12914.0_arm64.deb
+Size: 190755868
+MD5sum: 3cf3dee1bf7903e2891744cab42b2ba7
+SHA1: 5c045061a1cb78c5b2076b92ad57dcdd643359c0
+SHA256: af7de212e15b2a93118597d3c046428ec3433d68395f4643a5fcb0294fe0db14
+Section: utils
+Priority: optional
+Homepage: https://claude.ai
+Description: Desktop application for Claude.ai
+ Desktop application for Claude.ai

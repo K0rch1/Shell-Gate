@@ -1,0 +1,3 @@
+# Preserve the exact bytes of signed public indexes and signatures on checkout.
+Resources/Repository/** -text -diff
+*.icns binary
