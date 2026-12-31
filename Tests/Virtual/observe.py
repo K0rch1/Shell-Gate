@@ -15,7 +15,31 @@ def tests():
     assert classify('ssh','192.0.2.5:12000->192.0.2.3:22',allowed)=='unexpected'
     assert classify('ShellRoom','192.0.2.5:12000->192.0.2.2:22',allowed)=='unexpected'
     assert classify('ssh','*:22',allowed)=='unexpected'
+    rows=['100 1 S /tmp/Shell Gate UI Test.app/Contents/MacOS/ShellRoom',
+          '111 1 R /tmp/com.apple.Virtualization.VirtualMachine',
+          '112 1 Z+ (com.apple.Virtualization.VirtualMachine)',
+          '113 1 S /tmp/other']
+    tree=live_processes(rows)
+    assert tree[100][1].endswith('Shell Gate UI Test.app/Contents/MacOS/ShellRoom')
+    assert live_guest(tree,111)
+    assert not live_guest(tree,112) and 112 not in tree
+    assert not live_guest(tree,114)
+    try:live_guest(tree,113)
+    except SystemExit as e:assert str(e)=='Invalid guest'
+    else:raise AssertionError('accepted foreign guest')
     print('PASS socket observer controls',flush=True)
+def live_processes(rows):
+    tree={}
+    for row in rows:
+        fields=row.strip().split(None,3)
+        if len(fields)==4 and not fields[2].startswith('Z'):
+            tree[int(fields[0])]=(int(fields[1]),fields[3])
+    return tree
+def live_guest(tree,guest):
+    if guest not in tree:return False
+    if not tree[guest][1].endswith('/com.apple.Virtualization.VirtualMachine'):
+        raise SystemExit('Invalid guest')
+    return True
 def observe(parent,guest):
     pairs=Path.home()/'Library/Application Support/ShellGate'
     fn=pairs/'profile-de.json'
@@ -24,17 +48,15 @@ def observe(parent,guest):
     target=server['address']+':'+str(server['port'])
     seen={'local':0,'server':0,'unexpected':0}
     samples=0
+    guest_samples=0
     while True:
-        rows=subprocess.check_output(['/bin/ps','-Ao','pid=,ppid=,comm='],text=True).splitlines()
-        tree={}
-        for r in rows:
-            a=r.strip().split(None,2)
-            if len(a)==3:tree[int(a[0])]=(int(a[1]),a[2])
+        rows=subprocess.check_output(['/bin/ps','-Ao','pid=,ppid=,stat=,comm='],text=True).splitlines()
+        tree=live_processes(rows)
         if parent not in tree:break
         if not tree[parent][1].endswith('Shell Gate UI Test.app/Contents/MacOS/ShellRoom'):raise SystemExit('Not a QA process')
         pids={parent}
-        if guest in tree:
-            if not tree[guest][1].endswith('com.apple.Virtualization.VirtualMachine'):raise SystemExit('Invalid guest')
+        if live_guest(tree,guest):
+            guest_samples+=1
             pids.add(guest)
         while True:
             old=len(pids)
@@ -52,8 +74,8 @@ def observe(parent,guest):
         samples+=1
         if samples%30==0:print('samples',samples,seen,flush=True)
         time.sleep(.8)
-    assert samples>=5 and seen['local'] and seen['server'] and not seen['unexpected']
-    print('PASS observed host network',samples,seen)
+    assert guest_samples>=5 and seen['local'] and seen['server'] and not seen['unexpected']
+    print('PASS observed host network',samples,'with guest',guest_samples,seen)
 if __name__=='__main__':
     tests()
     if len(sys.argv)==3:observe(int(sys.argv[1]),int(sys.argv[2]))
