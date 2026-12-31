@@ -1,0 +1,15 @@
+.scratch/
+.build/
+.swiftpm/
+.DS_Store
+*.dmg
+*.app/
+*.log
+*.p12
+*.key
+*.mobileprovision
+.env
+.env.*
+*.vpn
+*.pem
+*.ovpn
