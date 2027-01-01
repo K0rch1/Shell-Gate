@@ -8,6 +8,14 @@ for file in Guest/*.sh Scripts/room-*.sh;do bash -n "$file";done
 for t in portal gueststate download observe;do python3 -IB "Tests/Virtual/$t.py";done
 python3 -IB Tests/Virtual/metadata.py "$base"
 opts=(-swift-version 5 -target arm64-apple-macosx14.0 -module-cache-path "$base/fast" -I "$base/lib")
+for item in Diagnostics BeforeReady; do
+    files=(Sources/ShellRoom/Startup.swift)
+    if [ "$item" = BeforeReady ];then
+        files+=(Sources/ShellRoom/{Layout,VSocket,Room,Workspace}.swift "$base/lib/core.o" "$base/lib/sock.o")
+    fi
+    swiftc "${opts[@]}" "${files[@]}" "Tests/Virtual/$item.swift" -o "$base/test-$item"
+    "$base/test-$item"
+done
 for item in guard Disk Secret Probe;do
     files=(Sources/ShellRoom/Layout.swift)
     if [ "$item" = Disk ] || [ "$item" = Secret ];then files+=(Sources/ShellRoom/Workspace.swift);fi
@@ -22,7 +30,7 @@ if [ "${2:-}" != --vm ];then exit 0;fi
 # Only use an explicitly requested disposable clean disk. Never boot the user's disk here.
 test ! -e "$base/lab-run"
 mkdir -m 700 "$base/lab-run"
-swiftc "${opts[@]}" Sources/ShellRoom/{Layout,VSocket,Room,Workspace}.swift Tests/Virtual/Exercise.swift "$base/lib/core.o" "$base/lib/sock.o" -o "$base/test-Exercise"
+swiftc "${opts[@]}" Sources/ShellRoom/{Layout,VSocket,Room,Workspace,Startup}.swift Tests/Virtual/Exercise.swift "$base/lib/core.o" "$base/lib/sock.o" -o "$base/test-Exercise"
 codesign --force --sign - --entitlements Resources/Room.entitlements "$base/test-Exercise"
 tar -xSf "$base/base.tar.xz" -C "$base/lab-run" disk.raw
 python3 -IB -c 'import sys,os;os.truncate(sys.argv[1],10*1024**3)' "$base/lab-run/disk.raw"

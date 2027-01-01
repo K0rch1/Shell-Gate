@@ -16,6 +16,11 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
     var update:((String,String)->Void)?
     var finished:(()->Void)?
     var started:(()->Void)?
+    var marker:((Milestone)->Void)?
+    private var reader:BootReader?
+    private(set) var issue:Problem?
+    private(set) var halted=false
+    private var completed=false
     var timer:Timer?
     var wants=true
     var quit=false
@@ -40,7 +45,13 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         let ram:UInt64 = test ? 2 : (ProcessInfo.processInfo.physicalMemory >= 14*1024*1024*1024 ? 5:3)
         // VZ requires a real, writable descriptor. Foundation's nullDevice is a
         // sentinel and cannot be passed as a serial port endpoint.
-        guard let sink = test ? FileHandle.standardOutput : FileHandle(forWritingAtPath:"/dev/null"),
+        if !test {
+            reader=BootReader { [weak self] mark in
+                guard let self,!self.quit,!self.halted,!self.completed else{return}
+                self.marker?(mark)
+            }
+        }
+        guard let sink = test ? FileHandle.standardOutput : reader?.endpoint,
               sink.fileDescriptor >= 0 else {throw RoomError.installation}
         let config=try Layout.make(folder,seed,output:sink,memory:ram)
         guard Layout.safe(config) else {throw RoomError.blocked}
@@ -54,18 +65,23 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         vm.start { [weak self] result in
             guard let self else {return}
             switch result {
-            case .failure(let err):self.log("START_ERROR "+err.localizedDescription); self.done()
+            case .failure:
+                self.issue = .vmStart
+                self.log("START_ERROR")
+                self.done()
             case .success:
                 self.log("STARTED")
-                self.started?()
+                self.signalTime = .now
+                if !self.halted && !self.quit {self.started?()}
                 self.timer = Timer.scheduledTimer(withTimeInterval:1,repeats:true){ [weak self] _ in self?.tick() }
                 if self.quit {self.stop()}
             }
         }
     }
     func report(_ message:String) {
+        guard !quit,!halted,!completed else{return}
         signalTime = .now
-        guard !quit,phase != message else {return}
+        guard phase != message else {return}
         phase=message
         log("GUEST "+message)
         switch message {
@@ -83,27 +99,45 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
                 labOK=true
                 DispatchQueue.main.asyncAfter(deadline:.now()+5){self.stop()}
             }
-        case "CLOSED":disconnect("Клиент закрыт.")
+        case "CLOSED":disconnect("Клиент закрыт.",issue:nil)
         case "ERROR_DOWNLOAD":
-            if wants && pending==nil {disconnect("Не удалось установить клиент. Проверьте соединение и повторите.")}
-        case "ERROR_SETUP","ERROR_CLIENT","INVALID":
-            ready=false
-            disconnect("Не удалось подготовить окно. Перезапустите приложение.")
+            if wants && pending==nil {disconnect("Не удалось загрузить клиент.",issue:.download)}
+        case "ERROR_SETUP","ERROR_CLIENT","ERROR_DISPLAY","ERROR_KEYRING","ERROR_INSTALL","ERROR_CHECKSUM","INVALID":
+            let issues:[String:Problem]=["ERROR_CLIENT":.client,"ERROR_DISPLAY":.graphics,
+                "ERROR_KEYRING":.keyring,"ERROR_INSTALL":.install,"ERROR_CHECKSUM":.checksum]
+            halt(issues[message] ?? .setup)
         default:break
         }
         if (message.hasPrefix("ERROR_") || message=="INVALID"),test {stop()}
         if wants { update?(message,"") }
     }
+    func halt(_ problem:Problem) {
+        guard !halted,!quit,!completed else{return}
+        halted=true
+        ready=false
+        disconnect(problem.info.0,issue:problem)
+        if test {stop()}
+    }
     func tick(){
-        guard !quit else {return}
-        if ready,wants,ContinuousClock.now - signalTime > .seconds(7) {
-            disconnect("Среда перестала отвечать.")
+        guard !quit,!halted,!completed else {return}
+        let age=ContinuousClock.now - signalTime
+        if !ready && wants && phase.isEmpty && age >= .seconds(Stage.boot.limit ?? 300) {
+            halt(.noGuest)
+        } else if !ready && wants && !phase.isEmpty && age > .seconds(35) {
+            halt(.signals)
+        } else if ready,wants,age > .seconds(7) {
+            disconnect("Среда перестала отвечать.",issue:.signals)
         } else if ready,wants,pending==nil,link.command != "OFFCHECK",!channel.available {
             disconnect("Связь прервалась.")
         }
     }
     func connect(_ command:String="GO") {
-        guard !quit,verified,ready,pending==nil,ContinuousClock.now-signalTime < .seconds(7) else{return}
+        guard !quit,!halted,!completed,verified,ready,pending==nil else{return}
+        guard ContinuousClock.now - signalTime < .seconds(7) else {
+            disconnect("Среда перестала отвечать.",issue:.signals)
+            return
+        }
+        issue=nil
         do {
             let profile=try Self.pair.load()
             wants=true
@@ -115,7 +149,15 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
             let failed:@Sendable (GateError)->Void = { [weak self] reason in
                 DispatchQueue.main.async { [weak self] in
                     guard let self,self.pending==id || (self.active==id && !self.channel.available) else{return}
-                    self.disconnect(reason.rawValue)
+                    let problem:Problem
+                    switch reason {
+                    case .route,.forward:problem = .proof
+                    case .key:problem = .key
+                    case .host:problem = .server
+                    case .isolation:problem = .isolation
+                    default:problem = .connection
+                    }
+                    self.disconnect(reason.rawValue,issue:problem)
                     if self.test {self.stop()}
                 }
             }
@@ -137,10 +179,11 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
                     }
                 } catch {failed((error as? GateError) ?? .host)}
             }
-        } catch {disconnect(error.localizedDescription);if test {stop()} }
+        } catch {disconnect("Настройки подключения недоступны.",issue:(error as? GateError) == .key ? .key:.profile);if test {stop()} }
     }
     var active:UUID?
-    func disconnect(_ reason:String) {
+    func disconnect(_ reason:String,issue:Problem? = .connection) {
+        self.issue=issue
         pending=nil
         active=nil
         wants=false
@@ -151,13 +194,22 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
     }
     func stop(){
         quit=true
-        disconnect("Закрытие")
+        disconnect("Закрытие",issue:nil)
         link.command="STOP"
         if let machine,machine.canRequestStop {try? machine.requestStop()}
     }
     func guestDidStop(_ virtualMachine:VZVirtualMachine) {done()}
-    func virtualMachine(_ virtualMachine:VZVirtualMachine,didStopWithError error:Error) {log(error.localizedDescription);done()}
+    func virtualMachine(_ virtualMachine:VZVirtualMachine,didStopWithError error:Error) {
+        if !quit {issue = .vmStopped}
+        log("VM_STOPPED")
+        done()
+    }
     func done(){
+        guard !completed else{return}
+        completed=true
+        pending=nil
+        active=nil
+        wants=false
         timer?.invalidate()
         channel.revoke()
         log("STOP")

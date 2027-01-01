@@ -30,6 +30,7 @@ xdg-mime default firefox-esr.desktop x-scheme-handler/https
 xdg-mime default firefox-esr.desktop x-scheme-handler/http
 export GNOME_KEYRING_CONTROL="$XDG_RUNTIME_DIR/keyring"
 mkdir -p -m 700 "$GNOME_KEYRING_CONTROL"
+trap 'python3 -B -c "import sys;from events import notify;notify(sys.argv[1])" ERROR_KEYRING || true' ERR
 python3 -B - <<'PY'
 import socket,subprocess,os,base64
 with socket.socket(socket.AF_VSOCK,socket.SOCK_STREAM) as s:
@@ -42,4 +43,6 @@ with socket.socket(socket.AF_VSOCK,socket.SOCK_STREAM) as s:
 subprocess.run(['gnome-keyring-daemon','--unlock','--components=secrets','--control-directory='+os.environ['GNOME_KEYRING_CONTROL']],
     input=data,stdout=subprocess.DEVNULL,check=True,timeout=12)
 PY
+trap - ERR
+echo SG_KEYRING_READY
 exec python3 -Bu /opt/sg/control.py

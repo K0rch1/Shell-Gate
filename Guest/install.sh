@@ -3,7 +3,8 @@ set -Eeuo pipefail
 exec >/dev/hvc0 2>&1
 export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
 umask 022
-trap 'echo "SETUP_ERROR line $LINENO"; python3 -IB /opt/sg/events.py ERROR_SETUP || true; exit 1' ERR
+failure=ERROR_SETUP
+trap 'echo "SETUP_ERROR line $LINENO"; python3 -IB /opt/sg/events.py "$failure" || true; exit 1' ERR
 test "$(ls /sys/class/net)" = lo
 echo ROOM_BOOT
 mkdir -p /opt/sg /var/cache/sg /var/lib/sg /run/shellgate
@@ -16,7 +17,11 @@ if [ ! -f /var/lib/sg/debian-v1 ]; then
     echo INSTALL_BASE
     cd /var/cache/sg
     tar -xf /media/sg/debs.tar
+    echo SG_UNPACKED
+    failure=ERROR_CHECKSUM
     sha256sum --check --quiet packages.sha256
+    echo SG_VERIFIED
+    failure=ERROR_SETUP
     dpkg --configure -a > /run/sg-dpkg.log 2>&1 || true
     mkdir -p /run/sg-empty
     if ! apt-get -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts=/run/sg-empty -o Dir::State::lists=/run/sg-empty -y --no-install-recommends install "$PWD"/debs/*.deb > /run/sg-apt.log 2>&1; then
@@ -44,11 +49,13 @@ echo BASE_READY
 mkdir -p /run/sg-key
 chmod 700 /run/sg-key
 export GNUPGHOME=/run/sg-key
+failure=ERROR_CHECKSUM
 sha256sum --check --quiet official.sha256
 gpg --batch --yes --dearmor -o /run/sg-key/archive.gpg claude-key.asc
 gpg --batch --no-default-keyring --keyring /run/sg-key/archive.gpg --verify claude-release.gpg claude-release
 python3 -IB verify.py
 echo METADATA_OK
+failure=ERROR_DISPLAY
 unset GNUPGHOME
 export DISPLAY=:0 HOME=/home/guest XDG_RUNTIME_DIR=/run/sg-desktop XAUTHORITY=/run/sg-display.auth
 install -d -o guest -g guest -m 700 "$XDG_RUNTIME_DIR" "$HOME/Projects"
@@ -70,6 +77,7 @@ if ! xdpyinfo >/dev/null 2>&1; then
     false
 fi
 echo DISPLAY_OK
+failure=ERROR_SETUP
 asGuest() {
     runuser -u guest -- env HOME="$HOME" XAUTHORITY="$XAUTHORITY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" DISPLAY=:0 LANG=C.UTF-8 "$@"
 }
@@ -85,7 +93,13 @@ while kill -0 "$xpid" && kill -0 "$session"; do
                 touch /var/lib/sg/desktop-v1
                 sync
             else
-                asGuest python3 -B -c 'from events import notify;notify("ERROR_DOWNLOAD")'
+                result=$?
+                case "$result" in
+                    71) failed=ERROR_CHECKSUM ;;
+                    72) failed=ERROR_INSTALL ;;
+                    *) failed=ERROR_DOWNLOAD ;;
+                esac
+                asGuest python3 -B -c 'from events import notify;import sys;notify(sys.argv[1])' "$failed"
                 while [[ "$(cat /run/sg-control)" == "$choice" ]];do sleep 1; done
                 continue
             fi

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base="$(cd "${1:?Pass the build directory}" && pwd)"
 stage="$(cat "$base/stage")"
-dmg="$base/Shell-Gate-VM-0.7.0.dmg"
+dmg="$base/Shell-Gate-VM-0.9.0.dmg"
 test ! -e "$dmg"
 python3 -IB Tests/Virtual/release.py "$stage"
 /usr/bin/hdiutil create -quiet -volname "Shell Gate VM" -srcfolder "$stage" -format UDZO -fs HFS+ "$dmg"

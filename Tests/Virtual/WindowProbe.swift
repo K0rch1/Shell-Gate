@@ -26,6 +26,8 @@ import Darwin
         var cutAt=0
         var resumeAt=0
         var attempts=0
+        var progressSeen=false
+        var signedReport=false
         _ = Timer.scheduledTimer(withTimeInterval:0.5,repeats:true) { timer in
             MainActor.assumeIsolated {
                 ticks+=1
@@ -39,11 +41,22 @@ import Darwin
                 switch step {
                 case 0:
                     if label("Первое подключение") && button("Скопировать открытый ключ") != nil && button("Выбрать профиль…") != nil && !video(){
+                        guard button("Журнал") != nil else {log("FAIL missing journal");room.leave();timer.invalidate();return}
                         log("PASS unpaired screen without guest")
                         step=1
                         room.prepare()
                     }
                 case 1:
+                    let disk=URL(fileURLWithPath:CommandLine.arguments[1])
+                    if !progressSeen && label("Шаг ") && !video() {
+                        log("PASS stage and elapsed time visible")
+                        progressSeen=true
+                    }
+                    if !signedReport,let text=try? String(contentsOf:disk.appendingPathComponent("Diagnostics/Latest.txt"),encoding:.utf8),
+                       text.contains("Shell Gate VM 0.9.0"),text.contains("Этап"),!text.contains("/Users/"),!text.contains("ssh-") {
+                        signedReport=true
+                        log("PASS automatic local progress report")
+                    }
                     if interrupt {
                         let percent=flatten(root).compactMap{$0 as? NSTextField}.filter{visible($0) && $0.stringValue.hasPrefix("Загрузка Claude")}.compactMap{Int($0.stringValue.filter{$0.isNumber})}.first
                         if let percent,percent>=6,cutAt==0,let b=button("Отключить"){
@@ -66,6 +79,15 @@ import Darwin
                         }
                     }
                     if label("Соединение проверено"),let b=button("Отключить"),video(){
+                        guard progressSeen,signedReport,let openLog=button("Журнал") else{log("FAIL missing progress or report");room.leave();timer.invalidate();return}
+                        openLog.performClick(nil)
+                        guard let sheet=window.childWindows?.first(where:{$0.title=="Журнал Shell Gate VM"}),
+                              let content=sheet.contentView,sheet.isVisible,
+                              flatten(content).compactMap({$0 as? NSButton}).contains(where:{$0.title=="Скопировать отчёт"}) else{
+                            log("FAIL missing report panel");room.leave();timer.invalidate();return
+                        }
+                        sheet.close()
+                        log("PASS journal opens without closing guest")
                         log("PASS desktop inside Mac window")
                         step=2
                         b.performClick(nil)

@@ -9,6 +9,9 @@ children=subprocess.check_output(['/usr/bin/tar','-tf',str(iso)],text=True).spli
 assert len(children)==8 and set(children)=={'.','start.sh','install.sh','meta-data','user-data','network-config','debs.tar','code.tar'}
 assert b'ethernets: {}' in read('network-config')
 assert b'users: []' in read('user-data')
+assert b'SG_MEDIA_ERROR' in read('user-data') and b'/dev/vdb' in read('user-data')
+for token in [b'SG_UNPACKED',b'SG_VERIFIED',b'ERROR_DISPLAY',b'ERROR_CHECKSUM']:
+    assert token in read('install.sh'),token
 for name in ('start.sh','install.sh'):assert read(name)==(root/'Guest'/name).read_bytes()
 with tarfile.open(fileobj=io.BytesIO(read('code.tar'))) as t:
     guest={'events.py','portal.py','check.py','session.sh','control.py','desktop.sh','verify.py','firefox.json','lab.py','windows.py'}

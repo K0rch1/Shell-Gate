@@ -19,9 +19,9 @@ if [ ! -e "$name" ] || [ "$(stat -c %s "$name")" -lt 190755868 ];then
         exit 1
     fi
 fi
-echo "$expected  $name" | sha256sum -c --quiet
+echo "$expected  $name" | sha256sum -c --quiet || exit 71
 echo CHECKED_PACKAGE
-if ! dpkg -i "$name" > /run/sg-desktop.log 2>&1;then tail -n 20 /run/sg-desktop.log;exit 1;fi
-test "$(dpkg-query -W -f='${Version}' claude-desktop)" = 20.12914.0
+if ! dpkg -i "$name" > /run/sg-desktop.log 2>&1;then tail -n 20 /run/sg-desktop.log;exit 72;fi
+test "$(dpkg-query -W -f='${Version}' claude-desktop)" = 20.12914.0 || exit 72
 rm -f "$name"
 echo INSTALLED_PACKAGE

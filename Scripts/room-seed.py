@@ -24,7 +24,16 @@ package_update: false
 package_upgrade: false
 manage_etc_hosts: true
 bootcmd:
- - [ sh, -ec, "mkdir -p /media/sg && mount -o ro /dev/vdb /media/sg && bash /media/sg/start.sh" ]
+ - |
+    mkdir -p /media/sg
+    for try in $(seq 1 15); do
+      if mountpoint -q /media/sg || mount -o ro /dev/vdb /media/sg; then
+        exec bash /media/sg/start.sh
+      fi
+      sleep 1
+    done
+    echo SG_MEDIA_ERROR > /dev/hvc0
+    exit 1
 """)
 (seed/'meta-data').write_text('instance-id: shellroom-07\nlocal-hostname: workspace\n')
 (seed/'network-config').write_text('version: 2\nethernets: {}\n')
