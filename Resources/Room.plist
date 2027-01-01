@@ -7,8 +7,8 @@
 <key>CFBundleExecutable</key><string>ShellRoom</string>
 <key>CFBundleIconFile</key><string>Shell.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>90</string>
-<key>CFBundleShortVersionString</key><string>0.9.0</string>
+<key>CFBundleVersion</key><string>91</string>
+<key>CFBundleShortVersionString</key><string>0.9.1</string>
 <key>CFBundleDevelopmentRegion</key><string>ru</string>
 <key>CFBundleLocalizations</key><array><string>ru</string></array>
 <key>LSMinimumSystemVersion</key><string>14.0</string>

@@ -1,0 +1,38 @@
+import Foundation
+
+@main struct RecoveryChecks {
+    static func main() throws {
+        let host=HostCheck(supported:true,cpus:2...8,ram:1...7)
+        precondition(host.accepts(guestGiB:3) && host.accepts(guestGiB:5))
+        precondition(!HostCheck(supported:false,cpus:1...8,ram:1...8).accepts(guestGiB:3))
+        precondition(!HostCheck(supported:true,cpus:1...1,ram:1...10).accepts(guestGiB:3))
+        precondition(!HostCheck(supported:true,cpus:1...2,ram:1...2).accepts(guestGiB:3))
+        print("PASS supported guest and host limits")
+        var s=StopPlan()
+        precondition(s.poll(at:0,stopped:false,allowed:true) == .none)
+        s.start(at:10,retry:true)
+        precondition(s.poll(at:10,stopped:false,allowed:false) == .none)
+        precondition(s.poll(at:12,stopped:false,allowed:true) == .request)
+        precondition(s.poll(at:13,stopped:false,allowed:true) == .none)
+        precondition(s.poll(at:24,stopped:false,allowed:true) == .request)
+        precondition(s.poll(at:39,stopped:false,allowed:true) == .none)
+        precondition(s.poll(at:40,stopped:false,allowed:true) == .delayed)
+        precondition(s.poll(at:44,stopped:false,allowed:true) == .none)
+        precondition(s.finish()==false && !s.active)
+        s.start(at:55,retry:true)
+        precondition(s.poll(at:56,stopped:true,allowed:false) == .confirm)
+        precondition(s.finish() && !s.finish())
+        s.start(at:61,retry:true)
+        precondition(!s.finish(at:92))
+        s.start(at:68,retry:true)
+        s.cancelRetry()
+        precondition(!s.finish())
+        precondition(StopPlan.retryAllowed(attempt:1,ready:false) && !StopPlan.retryAllowed(attempt:2,ready:false) && !StopPlan.retryAllowed(attempt:1,ready:true))
+        print("PASS one retry after confirmation, late and duplicate stops, bounded requests")
+        var decoder=BootDecoder()
+        let marker=decoder.consume(Data("[ 0.1] Run /init as init process\n[ 0.2] EXT4-fs (vda1): mounted filesystem private-log\n".utf8))
+        precondition(marker.contains(.initrd) && marker.contains(.rootDisk))
+        precondition(decoder.consume(Data("private-log\n".utf8)).isEmpty)
+        print("PASS classified boot observations only")
+    }
+}

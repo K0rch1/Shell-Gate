@@ -15,6 +15,7 @@ fi
 sha() { shasum -a 256 "$1" | cut -d ' ' -f1; }
 expected=f7bb4a4748776dbae713b6a8e069ce8ffb0b173be79282b0f8eb716b65520b78
 [ "$(sha "$base/base.tar.xz")" = "$expected" ]
+python3 -IB Scripts/room-kernel.py "$base"
 cat > "$base/Hashes.swift" <<SWIFT
 enum Hashes {
     static let seed="$(sha "$base/seed.iso")"
@@ -29,7 +30,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$base/Room" "$app/Contents/MacOS/ShellRoom"
 cp Resources/Room.plist "$app/Contents/Info.plist"
 cp -c Resources/Room.icns "$app/Contents/Resources/Shell.icns"
-cp -c Resources/PortGuard.sb "$base/seed.iso" "$base/base.tar.xz" "$app/Contents/Resources/"
+cp -c Resources/PortGuard.sb "$base/seed.iso" "$base/base.tar.xz" "$base/linux" "$base/initrd" "$app/Contents/Resources/"
 cp Resources/VM.txt "$stage/Первый запуск.txt"
 cp wiki/AGENT-VM.md "$stage/Для агента.md"
 cp wiki/AGENT-VM.md "$app/Contents/Resources/"

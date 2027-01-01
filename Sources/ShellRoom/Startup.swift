@@ -9,7 +9,7 @@ enum Stage: String, CaseIterable {
         case .verify: return (1,"Проверяем файлы","Проверяем место, установочный образ и настройки этого Mac.",90,.files)
         case .expand: return (1,"Распаковываем систему","Создаём рабочий диск. Эта операция нужна только при первой установке.",300,.disk)
         case .createVM: return (2,"Включаем виртуальную машину","Ждём, когда macOS выделит ресурсы для запуска.",45,.vmStart)
-        case .boot: return (2,"Загружаем Debian","Ждём ответа рабочей среды. При первом запуске пауза около двух минут возможна. Интернет пока не нужен.",300,.noGuest)
+        case .boot: return (2,"Загружаем Debian","Нажмите «Экран Debian», чтобы посмотреть загрузку. Интернет пока не нужен.",300,.noGuest)
         case .packages: return (3,"Готовим рабочий стол","Устанавливаем компоненты с локального диска. Оставьте Mac включённым.",600,.packages)
         case .desktop: return (3,"Готовим графическое окно","Проверяем компоненты и запускаем рабочий стол.",120,.graphics)
         case .check: return (4,"Проверяем соединение","Подтверждаем доступ к серверу. Интернет в рабочей среде пока закрыт.",60,.verifyTimeout)
@@ -28,6 +28,7 @@ enum Stage: String, CaseIterable {
 enum Problem: String {
     case files="F01", disk="F02", space="F03", busy="F04", diskAccess="F05"
     case vmStart="V01", noGuest="V02", panic="V03", vmStopped="V04", shutdown="V05", isolation="V06"
+    case compatibility="V07"
     case packages="D01", graphics="D02", setup="D03", signals="D04", keyring="D05"
     case profile="P01", key="P02", save="P03"
     case verifyTimeout="N01", server="N02", proof="N03", connection="N04", networkChange="N05"
@@ -39,11 +40,12 @@ enum Problem: String {
         case .space: return ("Мало места на Mac","Освободите место на Mac и откройте программу снова. Для первой установки рекомендуем 12–15 ГБ.")
         case .busy: return ("Диск уже используется","Закройте второе окно Shell Gate VM и дождитесь завершения его работы.")
         case .diskAccess: return ("Рабочий диск недоступен","Агенту нужно проверить владельца и целостность диска. Не удаляйте файлы виртуальной машины.")
+        case .compatibility: return ("Проверка Mac не пройдена","Для запуска нужны Apple Silicon, macOS 14 или новее и поддержка виртуализации. Подробности есть в журнале.")
         case .vmStart: return ("macOS не запустила машину","Закройте лишние приложения и повторите запуск. При повторении передайте агенту код и журнал.")
-        case .noGuest: return ("Нет ответа от Debian","Первый сигнал не получен за пять минут. Журнал содержит последнюю отметку загрузки. Менять профиль не нужно.")
+        case .noGuest: return ("Нет ответа от Debian","За пять минут служба не ответила. Посмотрите последнюю отметку в журнале. Менять профиль не нужно.")
         case .panic: return ("Система внутри окна остановилась","Зафиксирована ошибка ядра Linux. Оставьте диск на месте и покажите журнал агенту.")
         case .vmStopped: return ("Машина остановилась","Загрузка прервалась. Попробуйте ещё раз после штатного закрытия. Данные диска не удаляйте.")
-        case .shutdown: return ("Завершение задержалось","Штатное выключение не подтвердилось. Сначала покажите отчёт агенту.")
+        case .shutdown: return ("Завершение задержалось","Debian пока не подтвердил выключение. Диск занят. Можно снова запросить штатную остановку. Автоматический повтор отменён.")
         case .isolation: return ("Проверка изоляции не пройдена","Сеть остаётся закрытой. Покажите журнал агенту. Не меняйте настройки безопасности.")
         case .packages: return ("Установка не завершилась","Проверьте место на диске. Не удаляйте частично установленную систему. Покажите агенту последний этап.")
         case .graphics: return ("Рабочий стол не открылся","Debian уже ответил. Проверьте в журнале, дошёл ли запуск до графики и хранилища паролей.")
@@ -97,6 +99,12 @@ enum Milestone:String,CaseIterable {
     case diskActivity="Зафиксирована запись на виртуальный диск"
     case firmware="Прошивка передала управление загрузчику"
     case kernel="Ядро Linux запустилось"
+    case initrd="Запущена начальная система Linux"
+    case rootDisk="Linux подключил системный раздел"
+    case deviceWait="Linux ждёт появления устройства"
+    case diskError="Linux сообщил об ошибке файловой системы"
+    case emergency="Debian перешёл в аварийный режим"
+    case cloud="Начата подготовка Debian"
     case initSystem="Запущены системные службы"
     case seed="Установочный носитель найден"
     case service="Запущена служба рабочей среды"
@@ -128,6 +136,12 @@ struct BootDecoder {
         if s.contains("Kernel panic - not syncing:") {return .panic}
         if s.contains("EFI stub: Booting Linux") {return .firmware}
         if s.contains("Linux version ") || s.contains("Booting Linux on physical CPU") {return .kernel}
+        if s.contains("Run /init as init process") || s.contains("Trying to unpack rootfs") {return .initrd}
+        if s.contains("EXT4-fs (vda1): mounted filesystem") {return .rootDisk}
+        if s.contains("EXT4-fs error") || s.contains("VFS: Unable to mount root fs") {return .diskError}
+        if s.contains("Timed out waiting for device") || s.contains("Waiting for root device") {return .deviceWait}
+        if s.contains("emergency mode") || s.contains("Emergency Mode") {return .emergency}
+        if s.contains("systemd[1]:") && s.contains("cloud-init") {return .cloud}
         if s.contains("systemd[1]:") || s.contains("Welcome to Debian") {return .initSystem}
         return nil
     }
@@ -150,13 +164,17 @@ final class BootReader: @unchecked Sendable {
     private let pipe=Pipe()
     private let lock=NSLock()
     private var decoder=BootDecoder()
+    private var seen=false
     var endpoint:FileHandle {pipe.fileHandleForWriting}
-    init(_ notify:@escaping (Milestone)->Void) {
+    init(first:@escaping ()->Void = {},_ notify:@escaping (Milestone)->Void) {
         pipe.fileHandleForReading.readabilityHandler={ [weak self] h in
             guard let self else{return}
             let data=h.availableData
             if data.isEmpty {h.readabilityHandler=nil;return}
-            let items=self.lock.withLock {self.decoder.consume(data)}
+            let items=self.lock.withLock { () -> [Milestone] in
+                if !self.seen {self.seen=true;DispatchQueue.main.async {first()}}
+                return self.decoder.consume(data)
+            }
             if !items.isEmpty {DispatchQueue.main.async { for item in items {notify(item)} }}
         }
     }
@@ -207,6 +225,19 @@ final class StartupLog {
     private(set) var fresh:Bool?
     private(set) var attempt=1
     private var events=[String]()
+    private var hostSummary="Проверка Mac ещё не начата"
+    private var observations=Set<HostEvent>()
+    private var route="не выбрана"
+    func host(_ caps:HostCheck,guest:Int){
+        hostSummary=caps.description+"  ·  запрос 2 ядра, \(guest) ГиБ"
+        if caps.accepts(guestGiB:guest) {event(.checked)} else {persist()}
+    }
+    func event(_ e:HostEvent) {
+        if e == .efi || e == .direct {route=e == .efi ? "EFI":"ядро Debian"}
+        guard observations.insert(e).inserted || [.requestStop,.repeatStop,.waiting,.rejected].contains(e) else{return}
+        add(e.rawValue)
+        persist()
+    }
     private var lastWrite:Double=0
     private let now:()->Double
     private let start:Double
@@ -238,6 +269,8 @@ final class StartupLog {
     }
     func newAttempt() {
         attempt+=1
+        observations.removeAll()
+        route="не выбрана"
         problem=nil
         latestMark=nil
         online=false
@@ -292,9 +325,11 @@ final class StartupLog {
         let avail=space.map{String(format:"%.1f ГБ",Double($0)/1e9)} ?? "нет замера"
         let storage=fresh.map{$0 ? "новый":"существующий"} ?? "не проверен"
         var lines=[
-            "Shell Gate VM 0.9.0   ·   Диагностика запуска",
+            "Shell Gate VM 0.9.1   ·   Диагностика запуска",
             "Начало UTC   "+startDate,
             "macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)   ·   Apple Silicon   ·   \(ram) ГБ ОЗУ",
+            hostSummary,
+            "Загрузка   \(route)   ·   Консоль   "+(observations.contains(.console) ? "есть данные":"нет данных"),
             "Диск   \(storage)   ·   Свободно при проверке   \(avail)",
             "Попытка \(attempt)   ·   \(Self.clock(Int(uptime))) с открытия",
             "Этап   \(step.title)   ·   \(Self.clock(elapsed))",
@@ -309,4 +344,79 @@ final class StartupLog {
         lines+=["","Локальный отчёт. Ничего не отправлено. Не пересылайте диск, ключи и профиль."]
         return lines.joined(separator:"\n")+"\n"
     }
+}
+
+// Read-only capability snapshot. Limits are supplied by Virtualization.framework.
+struct HostCheck {
+    let supported:Bool
+    let cpus:ClosedRange<Int>
+    let ram:ClosedRange<Int>
+    func accepts(guestGiB:Int)->Bool {
+        supported && cpus.contains(2) && ram.contains(guestGiB)
+    }
+    var description:String {
+        "Виртуализация " + (supported ? "доступна" : "недоступна") +
+        "  ·  лимиты ВМ до \(cpus.upperBound) ядер и \(ram.upperBound) ГиБ"
+    }
+}
+
+// Retain the disk until Virtualization confirms the old VM really stopped.
+// A delayed shutdown disables automation. Only an explicit action can retry it.
+struct StopPlan {
+    enum Decision { case none, request, confirm, delayed }
+    private(set) var active=false
+    private(set) var delayed=false
+    private(set) var requests=0
+    private var retry=false
+    private var startTime=0.0
+    private var lastRequest=0.0
+    static func retryAllowed(attempt:Int,ready:Bool)->Bool {attempt == 1 && !ready}
+    mutating func start(at time:Double,retry:Bool){
+        self=StopPlan()
+        active=true
+        self.retry=retry
+        startTime=time
+    }
+    mutating func cancelRetry(){retry=false}
+    mutating func poll(at time:Double,stopped:Bool,allowed:Bool)->Decision {
+        guard active else{return .none}
+        if time-startTime>=30 {
+            retry=false
+            if stopped {return .confirm}
+            if !delayed {delayed=true;return .delayed}
+        }
+        if stopped {return .confirm}
+        if !delayed && allowed && (requests==0 || requests==1 && time-lastRequest>=10) {
+            requests+=1
+            lastRequest=time
+            return .request
+        }
+        return .none
+    }
+    mutating func finish(at now:Double?=nil)->Bool {
+        let timely=now.map{$0-startTime<30} ?? true
+        let restart=active && retry && !delayed && timely
+        self=StopPlan()
+        return restart
+    }
+}
+
+enum HostEvent:String {
+    case checked="Проверка Mac пройдена"
+    case direct="Загрузка ядра Debian из проверенного образа"
+    case efi="Резервная загрузка через EFI"
+    case start="В macOS отправлен запрос запуска"
+    case active="Машина запущена"
+    case console="Получены первые данные консоли"
+    case disk="Зафиксирована запись на виртуальный диск"
+    case first="Получен первый ответ службы Debian"
+    case requestStop="Запрошена штатная остановка"
+    case repeatStop="Запрос остановки повторён"
+    case rejected="macOS не приняла запрос остановки"
+    case waiting="Ждём подтверждения выключения"
+    case delayed="Автоматический повтор отменён. Диск всё ещё занят"
+    case confirmed="Выключение подтверждено"
+    case stopError="Виртуальная машина завершилась с ошибкой"
+    case forced="Пользователь подтвердил принудительную остановку"
+    case forceFailed="Не удалось подтвердить принудительную остановку"
 }

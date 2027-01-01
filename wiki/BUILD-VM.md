@@ -18,11 +18,17 @@ bash Scripts/room-tests.sh "$build"
 bash Scripts/room-dmg.sh "$build"
 ```
 
-`room-prepare.sh` загружает зафиксированную ARM64-сборку Debian и пакеты. Воспроизведение зависит от наличия старых версий на зеркалах. При отсутствии файла либо несовпадении контрольной суммы не используйте другие файлы под прежним именем. Пересмотрите исходный манифест и заново выполните проверку. Имя DMG, версия и ожидаемые суммы относятся к 0.9.0.
+`room-prepare.sh` загружает зафиксированную ARM64-сборку Debian и пакеты. Воспроизведение зависит от наличия старых версий на зеркалах. При отсутствии файла либо несовпадении контрольной суммы не используйте другие файлы под прежним именем. Пересмотрите исходный манифест и заново выполните проверку. Имя DMG, версия и ожидаемые суммы относятся к 0.9.1.
 
 `room-app.sh` компилирует SocketGuard, GateCore и отдельный исполняемый файл ShellRoom, проверяет содержимое носителя и формирует приложение с локальной подписью. В приложении нет разрешений на управление сетью Mac. Единственное дополнительное право связано с виртуализацией. Переменная ROOM_REUSE_CORE предназначена для повторных локальных сборок без изменений ядра и должна быть снята при сборке из новой копии.
 
 `room-dmg.sh` записывает образ, проверяет его целостность и подключает только для чтения. Сравнивает приложение с исходной сборкой и создаёт SHA256SUMS. До распространения вне тестирования нужны подпись Developer ID, нотариальная проверка и новый цикл проверки уже подписанного образа. [Рекомендации Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+
+## Ранние события Linux
+
+Сценарий `Scripts/room-kernel.py` читает только зафиксированный заводской архив. Байтам ядра и initrd соответствуют известные непрерывные участки в этой конкретной версии образа. До извлечения проверяется SHA-256 архива, после него — обеих копий. Смена дистрибутива требует заново вычислить расположение файлов и сверить все контрольные суммы. Программа проверяет обе копии ещё раз при запуске. Рабочий диск не служит источником загрузочных файлов.
+
+Для основного старта используется [VZLinuxBootLoader](https://developer.apple.com/documentation/virtualization/vzlinuxbootloader). Вывод направлен на экран и [консоль Linux](https://docs.kernel.org/admin-guide/serial-console.html). Параметр [systemd.mask](https://manpages.debian.org/trixie/systemd/systemd-debug-generator.8.en.html) на один запуск отключает ожидание сетевой карты в госте без сетевого адаптера. Установщик, список пакетов и проверяемый сетевой канал не менялись. При подтверждённом выключении после V02 разрешается один резервный старт через прежний EFI.
 
 ## Окно и обновление без сети
 
@@ -63,3 +69,33 @@ bash Scripts/room-window-test.sh "$build" --fresh
 - Сетевой адаптер, NAT, общие папки, проброс устройств и интеграция с буфером обмена отсутствуют. Для [VSOCK](https://developer.apple.com/documentation/virtualization/vzvirtiosocketdevice) выделено два локальных порта. Первый передаёт HTTPS CONNECT на проверяемый транспорт. Второй предназначен для статуса, команды остановки и однократной выдачи локального ключа хранилища при загрузке. Ключи SSH и профиль сервера в гостевую систему не передаются.
 
 Не добавляйте в Git или выпуск содержимое каталога сборки, временные логи, диски, данные учётных записей и ключи устройств.
+
+## Воспроизведение V02 и V05 в 0.9.1
+
+Для этих проверок начните с пустой папки сборки с именем `release091`. До команд из раздела «Среда сборки» задайте `build="$(mktemp -d)/release091"` и создайте её командой `mkdir -m 700 "$build"`. Выполните подготовку и сборку, сохранив это значение build. Подготовьте в ней файл old09.iso из Contents/Resources/seed.iso проверенной тестовой 0.9.0. Личные диски и резервные папки не подходят.
+
+```bash
+set -euo pipefail
+umask 077
+test "$(basename "$build")" = release091
+test "$(shasum -a 256 "$build/old09.iso" | cut -d' ' -f1)" = ed26a72c680608ba6e8e48cbc2adb942f57a33b4fb10e46af562d7cc6c89f166
+python3 -IB Scripts/room-kernel.py "$build"
+swiftc -swift-version 5 -target arm64-apple-macosx14.0 -module-cache-path "$build/fast" -I "$build/lib" \
+  Sources/ShellRoom/{Startup,Layout,Room,VSocket,Workspace}.swift Tests/Virtual/FirstSignal.swift \
+  "$build/lib/core.o" "$build/lib/sock.o" -o "$build/standcheck"
+codesign --force --sign - --entitlements Resources/Room.entitlements "$build/standcheck"
+mkdir -m 700 "$build/stand-previous"
+tar -xSf "$build/base.tar.xz" -C "$build/stand-previous" disk.raw
+chmod 600 "$build/stand-previous/disk.raw"
+python3 -IB -c 'import os,sys; os.truncate(sys.argv[1],10*1024**3)' "$build/stand-previous/disk.raw"
+"$build/standcheck" "$build/stand-previous" "$build/old09.iso" --ready
+test ! -e "$build/stand-upgrade"
+cp -Rc "$build/stand-previous" "$build/stand-upgrade"
+"$build/standcheck" "$build/stand-upgrade" "$build/seed.iso" --ready --direct
+cmp "$build/stand-previous/keyring.secret" "$build/stand-upgrade/keyring.secret"
+cmp "$build/stand-previous/boot.efi" "$build/stand-upgrade/boot.efi"
+bash Scripts/room-stop-test.sh "$build"
+python3 -IB Tests/Virtual/recovery.py
+```
+
+FirstSignal запускает гостя без подключения к серверу. Сценарий остановки работает с клонами выключенной тестовой машины. В тестовой сборке он инициирует V02 и управляет моментом проверки V05. Отдельно проверяются позднее подтверждение, единственный резервный запуск и отмена повтора при выходе. Проверка восстановления каталогов использует временные данные. [Результаты 0.9.1](RESULTS-0.9.1.md).

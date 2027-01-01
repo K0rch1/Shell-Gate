@@ -25,7 +25,9 @@ import Darwin
         }
         machine.marker={print("stage",$0.rawValue);fflush(stdout)}
         machine.finished={finished=true}
-        try machine.boot(dir,seed:URL(fileURLWithPath:args[2]))
+        let seed=URL(fileURLWithPath:args[2])
+        let files=seed.lastPathComponent=="seed.iso" ? try LinuxFiles.checked(seed.deletingLastPathComponent()):nil
+        try machine.boot(dir,seed:seed,linux:files)
         let limit=Date(timeIntervalSinceNow:680)
         while !finished && Date()<limit {RunLoop.main.run(until:Date(timeIntervalSinceNow:0.25))}
         guard ready,finished,!machine.channel.available else {exit(5)}

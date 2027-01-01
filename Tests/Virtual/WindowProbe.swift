@@ -28,6 +28,7 @@ import Darwin
         var attempts=0
         var progressSeen=false
         var signedReport=false
+        var preview=false
         _ = Timer.scheduledTimer(withTimeInterval:0.5,repeats:true) { timer in
             MainActor.assumeIsolated {
                 ticks+=1
@@ -48,12 +49,23 @@ import Darwin
                     }
                 case 1:
                     let disk=URL(fileURLWithPath:CommandLine.arguments[1])
+                    if !preview,let open=button("Экран Debian") {
+                        open.performClick(nil)
+                        guard let back=button("К этапам"),video(),window.firstResponder !== room.displayForTest,
+                              !room.displayForTest.acceptsFirstResponder && !room.displayForTest.capturesSystemKeys else {
+                            log("FAIL console not visible or accepts input");room.leave();timer.invalidate();return
+                        }
+                        back.performClick(nil)
+                        guard !video() else {log("FAIL console did not hide");room.leave();timer.invalidate();return}
+                        preview=true
+                        log("PASS read-only Debian preview and return")
+                    }
                     if !progressSeen && label("Шаг ") && !video() {
                         log("PASS stage and elapsed time visible")
                         progressSeen=true
                     }
                     if !signedReport,let text=try? String(contentsOf:disk.appendingPathComponent("Diagnostics/Latest.txt"),encoding:.utf8),
-                       text.contains("Shell Gate VM 0.9.0"),text.contains("Этап"),!text.contains("/Users/"),!text.contains("ssh-") {
+                       text.contains("Shell Gate VM 0.9.1"),text.contains("Этап"),!text.contains("/Users/"),!text.contains("ssh-") {
                         signedReport=true
                         log("PASS automatic local progress report")
                     }
@@ -79,6 +91,9 @@ import Darwin
                         }
                     }
                     if label("Соединение проверено"),let b=button("Отключить"),video(){
+                        guard preview, !room.displayForTest.readOnlyBoot,button("Экран Debian")==nil else {
+                            log("FAIL preview survived desktop");room.leave();timer.invalidate();return
+                        }
                         guard progressSeen,signedReport,let openLog=button("Журнал") else{log("FAIL missing progress or report");room.leave();timer.invalidate();return}
                         openLog.performClick(nil)
                         guard let sheet=window.childWindows?.first(where:{$0.title=="Журнал Shell Gate VM"}),

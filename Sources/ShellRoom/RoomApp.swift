@@ -21,10 +21,25 @@ import UniformTypeIdentifiers
     }
 }
 
+// A boot preview is the VM framebuffer itself. It never receives keyboard or pointer input.
+@MainActor final class GuestView:VZVirtualMachineView {
+    var readOnlyBoot=true
+    override var acceptsFirstResponder:Bool {!readOnlyBoot && super.acceptsFirstResponder}
+    override func becomeFirstResponder()->Bool { !readOnlyBoot && super.becomeFirstResponder() }
+    override func hitTest(_ point:NSPoint)->NSView? { readOnlyBoot ? nil : super.hitTest(point) }
+    override func keyDown(with event:NSEvent){if !readOnlyBoot {super.keyDown(with:event)}}
+    override func keyUp(with event:NSEvent){if !readOnlyBoot {super.keyUp(with:event)}}
+}
+
 @MainActor final class RoomWindow:NSObject,NSApplicationDelegate,NSWindowDelegate {
     private let window=NSWindow(contentRect:NSRect(x:0,y:0,width:960,height:650),
         styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
-    private let display=VZVirtualMachineView()
+    private let display=GuestView()
+    private let previewButton=NSButton()
+    private var previewing=false
+    #if WINDOW_TEST
+    var displayForTest:GuestView {display}
+    #endif
     private let title=NSTextField(labelWithString:"")
     private let explanation=NSTextField(wrappingLabelWithString:"")
     private let status=NSTextField(labelWithString:"")
@@ -52,16 +67,19 @@ import UniformTypeIdentifiers
     private var report:ReportWindow?
     private var pulse:Timer?
     private var generation=UUID()
-    private var reboot=false
-    private var waitingForStop=false
-    private var closedOnce=false
+    private var stopPlan=StopPlan()
+    private var waitingForStop:Bool {stopPlan.active}
+    private var permitExit=false
+    private var forcePending=false
+    private var lastStopError:Problem?
+    private var fallback=false
     private var cycle:Int=0
     private var canRetryBoot=false
     private var bootDiskStamp:Int?
     private func diskStamp()->Int? {
         var st=stat()
         guard lstat(dir.appendingPathComponent("disk.raw").path,&st)==0,(st.st_mode&S_IFMT)==S_IFREG else{return nil}
-        return st.st_mtimespec.tv_sec
+        return st.st_mtimespec.tv_sec &* 1_000_000_000 &+ st.st_mtimespec.tv_nsec
     }
     private let monitor=NWPathMonitor()
     private var lastPath:NWPath?
@@ -95,9 +113,10 @@ import UniformTypeIdentifiers
         NSApp.mainMenu=menu
         build()
         _=log
-        pulse=Timer.scheduledTimer(withTimeInterval:1,repeats:true) { [weak self] _ in
+        pulse=Timer(timeInterval:1,repeats:true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tickUI() }
         }
+        if let pulse {RunLoop.main.add(pulse,forMode:.common)}
         window.center()
         #if WINDOW_TEST
         window.orderBack(nil)
@@ -141,7 +160,14 @@ import UniformTypeIdentifiers
         journal.image=NSImage(systemSymbolName:"list.bullet.rectangle",accessibilityDescription:nil)
         journal.imagePosition = .imageLeading
         journal.toolTip="Открыть отчёт для агента"
-        let controls=NSStackView(views:[lamp,status,spacer,journal,right])
+        action(previewButton,"Экран Debian",#selector(togglePreview))
+        previewButton.image=NSImage(systemSymbolName:"display",accessibilityDescription:nil)
+        previewButton.imagePosition = .imageLeading
+        previewButton.isHidden=true
+        previewButton.toolTip="Показать загрузку только на этом Mac. Экран не записывается."
+        status.lineBreakMode = .byTruncatingTail
+        status.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)
+        let controls=NSStackView(views:[lamp,status,spacer,previewButton,journal,right])
         controls.spacing=10
         status.font = .systemFont(ofSize:13,weight:.medium)
         status.lineBreakMode = .byTruncatingTail
@@ -210,7 +236,32 @@ import UniformTypeIdentifiers
             display.topAnchor.constraint(equalTo:line.bottomAnchor),display.bottomAnchor.constraint(equalTo:root.bottomAnchor),
             display.leadingAnchor.constraint(equalTo:root.leadingAnchor),display.trailingAnchor.constraint(equalTo:root.trailingAnchor)])
     }
+    private func refreshPreview(){
+        let available = room?.machine?.state == .running && !shown && room?.ready != true && display.virtualMachine != nil
+        previewButton.isHidden = !available
+        if !available && previewing {endPreview()}
+    }
+    private func endPreview(){
+        guard previewing else{return}
+        previewing=false
+        previewButton.title="Экран Debian"
+        display.isHidden=true
+        center.isHidden=false
+        if room?.channel.available != true {status.stringValue="Сеть закрыта"}
+    }
+    @objc private func togglePreview(){
+        if previewing {endPreview();paintClock();return}
+        guard !shown,!previewButton.isHidden,room?.ready==false,room?.machine?.state == .running else{return}
+        previewing=true
+        display.readOnlyBoot=true
+        window.makeFirstResponder(nil)
+        center.isHidden=true
+        display.isHidden=false
+        status.stringValue="Сеть закрыта  ·  Только просмотр"
+        previewButton.title="К этапам"
+    }
     private func show(_ heading:String,_ detail:String,_ progress:Bool=true){
+        endPreview()
         center.isHidden=false
         display.isHidden=true
         mainButton.isHidden=true
@@ -220,6 +271,7 @@ import UniformTypeIdentifiers
         self.progress.isHidden=true
         hint.isHidden=true
         title.stringValue=heading
+        refreshPreview()
         explanation.stringValue=detail
         if progress {meter.startAnimation(nil)} else {meter.stopAnimation(nil)}
     }
@@ -355,10 +407,12 @@ import UniformTypeIdentifiers
     private func tickUI(){
         cycle+=1
         if cycle%3==0,report?.panel.isVisible==true {report?.refresh()}
-        guard !quitting,!waitingForStop else{return}
-        if log.step == .boot,cycle%8==0,log.latestMark==nil,
-           let stamp=diskStamp(),let start=bootDiskStamp,stamp != start {
-            log.mark(.diskActivity)
+        refreshPreview()
+        if waitingForStop {pollStop();return}
+        guard !quitting else{return}
+        if log.step == .boot,let start=bootDiskStamp,let stamp=diskStamp(),stamp != start {
+            bootDiskStamp=nil
+            if log.latestMark==nil {log.mark(.diskActivity)} else {log.event(.disk)}
         }
         if let issue=log.poll() {
             if let room {
@@ -400,43 +454,103 @@ import UniformTypeIdentifiers
         action(altButton,"Открыть журнал",#selector(openReport))
         if report?.panel.isVisible==true {report?.refresh()}
     }
-    private func retryEarlyBoot(){
-        guard let room,room.halted,!room.ready,!quitting,!waitingForStop else{return}
-        waitingForStop=true
-        reboot=true
-        show("Повторяем запуск","Нет ответа от Debian. Ждём штатной остановки и один раз запустим тот же диск снова.")
-        hint.isHidden=false
-        hint.stringValue="Код V02  ·  Первый отчёт сохранён. Данные останутся на месте."
-        room.stop()
-        DispatchQueue.main.asyncAfter(deadline:.now()+30){ [weak self,weak room] in
-            guard let self, let room, self.room===room,self.waitingForStop,!self.quitting else{return}
-            self.reboot=false
-            self.canRetryBoot=false
-            self.problem(.shutdown)
-        }
-    }
     @objc private func restart() {
         guard !quitting,canRetryBoot,!waitingForStop else{return}
         if room==nil {log.newAttempt();prepare();return}
         guard let room,room.halted else{return}
-        waitingForStop=true
-        reboot=true
-        show("Повторяем запуск","Ждём штатной остановки. Проекты и настройки сохраняются.")
-        room.stop()
-        DispatchQueue.main.asyncAfter(deadline:.now()+30){ [weak self,weak room] in
-            guard let self, let room, self.room===room,self.waitingForStop,!self.quitting else{return}
-            self.reboot=false
-            self.canRetryBoot=false
-            self.problem(.shutdown)
+        startStop(retry:true)
+    }
+    private func startStop(retry:Bool){
+        guard let room,!forcePending else{return}
+        let now=ProcessInfo.processInfo.systemUptime
+        if !stopPlan.active {lastStopError=log.problem}
+        stopPlan.start(at:now,retry:retry)
+        display.readOnlyBoot=true
+        log.online=false
+        room.stop(coordinated:true)
+        bar("Сеть закрыта")
+        show(retry ? "Готовим повторный запуск":"Завершаем работу",
+             retry ? "Ждём выключения Debian. После подтверждения один раз запустим тот же диск через EFI." :
+                     "Ждём подтверждения выключения. Диск остаётся за этой машиной.")
+        log.event(.waiting)
+        if lastStopError == .noGuest {
+            hint.isHidden=false
+            hint.stringValue="V02  ·  Служба Debian не ответила за пять минут"
+        }
+        DispatchQueue.main.async { [weak self] in self?.pollStop() }
+    }
+    private func pollStop(){
+        guard let room,let vm=room.machine,stopPlan.active else{return}
+        if vm.state == .error {stopPlan.cancelRetry()}
+        switch stopPlan.poll(at:ProcessInfo.processInfo.systemUptime,
+            stopped:vm.state == .stopped || vm.state == .error,allowed:vm.canRequestStop) {
+        case .confirm:
+            if vm.state == .error {room.terminalError()}
+            room.done()
+        case .request:
+            do {
+                try vm.requestStop()
+                log.event(stopPlan.requests == 1 ? .requestStop:.repeatStop)
+            } catch {log.event(.rejected)}
+        case .delayed:
+            log.event(.delayed)
+            showDelayed()
+        case .none:break
+        }
+    }
+    private func showDelayed(){
+        guard let vm=room?.machine,stopPlan.delayed else{return}
+        canRetryBoot=false
+        problem(.shutdown)
+        action(mainButton,"Запросить остановку",#selector(requestAgain))
+        if vm.canStop {action(altButton,"Выключить…",#selector(offerForceStop))}
+    }
+    @objc private func requestAgain(){
+        guard stopPlan.delayed && !forcePending else{return}
+        startStop(retry:false)
+    }
+    @objc private func offerForceStop(){
+        guard let room,let vm=room.machine,stopPlan.delayed,vm.canStop,!forcePending else{return}
+        let alert=NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText="Принудительно выключить рабочую среду?"
+        alert.informativeText="Несохранённая работа будет потеряна. Запись на виртуальный диск может прерваться и повредить данные. Если можете, дождитесь штатного выключения. Новая машина автоматически не запустится."
+        alert.addButton(withTitle:"Подождать")
+        alert.addButton(withTitle:"Выключить принудительно").hasDestructiveAction=true
+        alert.beginSheetModal(for:window){ [weak self,weak room,weak vm] choice in
+            guard choice == .alertSecondButtonReturn,let self,let room,let vm,self.room===room,
+                  self.stopPlan.delayed,vm.canStop,!self.forcePending else{return}
+            self.forcePending=true
+            self.stopPlan.cancelRetry()
+            self.log.event(.forced)
+            self.show("Выключаем машину","Ждём подтверждения от macOS. Не открывайте второе окно.")
+            vm.stop { [weak self,weak room,weak vm] error in
+                guard let self,let vm,let room,self.room===room else{return}
+                self.forcePending=false
+                if vm.state == .stopped {room.done()}
+                else {self.log.event(.forceFailed);self.showDelayed()}
+            }
+            DispatchQueue.main.asyncAfter(deadline:.now()+15){ [weak self,weak room] in
+                guard let self,let room,self.room===room,self.forcePending else{return}
+                self.forcePending=false
+                self.log.event(.forceFailed)
+                self.showDelayed()
+            }
         }
     }
     func prepare(){
-        guard !quitting,room==nil else{return}
+        guard !quitting,room==nil,!waitingForStop else{return}
         canRetryBoot=false
+        lastStopError=nil
+        display.readOnlyBoot=true
         shown=false
         log.online=false
         bar("Сеть закрыта")
         stage(.verify)
+        let limits=Room.capabilities
+        log.host(limits,guest:Room.guestGiB)
+        guard limits.accepts(guestGiB:Room.guestGiB) else {problem(.compatibility);return}
+        let legacy=fallback
         let id=UUID()
         generation=id
         guard let seed=Bundle.main.url(forResource:"seed",withExtension:"iso"),
@@ -460,6 +574,7 @@ import UniformTypeIdentifiers
                     throw RoomError.installation
                 }
                 guard Asset.valid(seed,Hashes.seed),Asset.valid(rules,Hashes.rules) else{throw RoomError.badImage}
+                let files=try LinuxFiles.checked(seed.deletingLastPathComponent())
                 if fresh {
                     guard Asset.valid(archive,Hashes.base) else {throw RoomError.badImage}
                     let proceed=DispatchQueue.main.sync { [self] in
@@ -488,6 +603,10 @@ import UniformTypeIdentifiers
                             guard let self,let run,self.room===run else{return}
                             self.observe(item)
                         }
+                        run.event={ [weak self,weak run] event in
+                            guard let self,let run,self.room===run else{return}
+                            self.log.event(event)
+                        }
                         run.started={ [weak self,weak run] in
                             guard let self,let run,self.room===run,self.log.step == .createVM else{return}
                             self.stage(.boot)
@@ -496,7 +615,7 @@ import UniformTypeIdentifiers
                             guard let self,let run,self.room===run else{return}
                             self.done()
                         }
-                        try run.boot(dir,seed:seed)
+                        try run.boot(dir,seed:seed,linux:legacy ? nil:files)
                         self.display.virtualMachine=run.machine
                     } catch {
                         self.releaseRoom()
@@ -524,6 +643,7 @@ import UniformTypeIdentifiers
         #if WINDOW_TEST
         WindowProbe.log("STATE "+msg)
         #endif
+        refreshPreview()
         let up=room.channel.available
         log.online=up
         bar(up ? "Соединение проверено  ·  Германия":"Сеть закрыта",online:up)
@@ -552,6 +672,9 @@ import UniformTypeIdentifiers
         case "CLOSED","OPENING":stage(.open)
         case "RUNNING":
             guard up else{return}
+            endPreview()
+            previewButton.isHidden=true
+            display.readOnlyBoot=false
             log.move(.running)
             log.persist()
             shown=true
@@ -562,8 +685,9 @@ import UniformTypeIdentifiers
         case "OFF":
             if let error=room.issue {
                 log.fail(error)
-                if error == .noGuest && log.attempt==1 && !shown && room.halted {
-                    retryEarlyBoot()
+                if error == .noGuest && !shown && room.halted {
+                    let retry=StopPlan.retryAllowed(attempt:log.attempt,ready:room.ready)
+                    startStop(retry:retry)
                     return
                 }
             } else {log.move(.offline)}
@@ -592,43 +716,44 @@ import UniformTypeIdentifiers
     }
     @objc func leave(){NSApp.terminate(nil)}
     func windowShouldClose(_ sender:NSWindow)->Bool {leave();return false}
-    private func replyOnce(){
-        guard !closedOnce else{return}
-        closedOnce=true
-        NSApp.reply(toApplicationShouldTerminate:true)
-    }
+    // Avoid a modal terminateLater loop: AppKit must keep servicing the
+    // timer, report, VZ delegate and the explicit V05 recovery controls.
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply {
-        guard !quitting else{return .terminateLater}
-        quitting=true
-        reboot=false
-        generation=UUID()
-        pulse?.invalidate()
-        monitor.cancel()
-        report?.panel.orderOut(nil)
-        if log.problem==nil {log.move(.stopping)}
-        guard let room,let vm=room.machine,vm.state != .stopped,vm.state != .error else{
+        if permitExit || room == nil {
+            quitting=true
+            generation=UUID()
+            pulse?.invalidate()
+            monitor.cancel()
             if log.problem==nil {log.move(.stopped)}
             return .terminateNow
         }
-        bar("Сеть закрыта")
-        show("Завершаем работу","Рабочая среда сохраняет данные на этом Mac.")
-        room.stop()
-        log.online=false
-        DispatchQueue.main.asyncAfter(deadline:.now()+35){ [weak self,weak vm] in
-            guard let self,self.quitting,!self.closedOnce else{return}
-            self.log.fail(.shutdown)
-            if let vm,vm.canStop {vm.stop { [weak self] _ in self?.replyOnce() }}
-            else {self.replyOnce()}
+        quitting=true
+        generation=UUID()
+        report?.panel.orderOut(nil)
+        if stopPlan.active {
+            stopPlan.cancelRetry()
+            if stopPlan.delayed && !forcePending {showDelayed()}
+            return .terminateCancel
         }
-        return .terminateLater
+        if log.problem==nil {log.move(.stopping)}
+        startStop(retry:false)
+        return .terminateCancel
     }
     private func releaseRoom() {
+        endPreview()
+        previewButton.isHidden=true
         display.virtualMachine=nil
         room=nil
         if lockFD >= 0 {close(lockFD);lockFD = -1}
     }
     func done(){
-        let cause=room?.issue
+        let failed=room?.issue
+        let delayed=stopPlan.delayed
+        let requested=stopPlan.active
+        let retry=stopPlan.finish(at:ProcessInfo.processInfo.systemUptime) && failed==nil
+        if requested && failed==nil {log.event(.confirmed)}
+        if let sheet=window.attachedSheet {window.endSheet(sheet,returnCode:.cancel)}
+        forcePending=false
         releaseRoom()
         log.online=false
         if quitting {
@@ -636,17 +761,24 @@ import UniformTypeIdentifiers
             WindowProbe.log("PASS guest powered off")
             #endif
             if log.problem==nil {log.move(.stopped)}
-            replyOnce()
+            permitExit=true
+            DispatchQueue.main.async {NSApp.terminate(nil)}
             return
         }
-        waitingForStop=false
-        if reboot {
-            reboot=false
+        if retry {
+            fallback = lastStopError == .noGuest && !fallback
             log.newAttempt()
             DispatchQueue.main.async { [weak self] in self?.prepare() }
+        } else if requested && (delayed || log.problem == .shutdown) && failed==nil {
+            canRetryBoot=true
+            fallback = lastStopError == .noGuest && !fallback
+            show("Машина выключена","Диск освобождён. Теперь можно повторить запуск или закрыть программу.",false)
+            action(mainButton,"Повторить запуск",#selector(restart))
+            action(altButton,"Закрыть",#selector(leave))
         } else {
             canRetryBoot=true
-            problem(log.problem ?? cause ?? .vmStopped)
+            if requested {fallback=false}
+            problem(failed ?? log.problem ?? .vmStopped)
         }
     }
 }

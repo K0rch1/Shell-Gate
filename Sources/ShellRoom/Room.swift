@@ -17,6 +17,17 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
     var finished:(()->Void)?
     var started:(()->Void)?
     var marker:((Milestone)->Void)?
+    var event:((HostEvent)->Void)?
+    private var coordinatedStop=false
+    static var guestGiB:Int {ProcessInfo.processInfo.physicalMemory >= 14*1024*1024*1024 ? 5:3}
+    static var capabilities:HostCheck {
+        let gib:UInt64=1<<30
+        let lo=Int((VZVirtualMachineConfiguration.minimumAllowedMemorySize+gib-1)/gib)
+        let hi=Int(VZVirtualMachineConfiguration.maximumAllowedMemorySize/gib)
+        let minCPU=VZVirtualMachineConfiguration.minimumAllowedCPUCount
+        let maxCPU=VZVirtualMachineConfiguration.maximumAllowedCPUCount
+        return HostCheck(supported:VZVirtualMachine.isSupported && hi>=lo && maxCPU>=minCPU && ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion:14,minorVersion:0,patchVersion:0)),cpus:minCPU...max(minCPU,maxCPU),ram:lo...max(lo,hi))
+    }
     private var reader:BootReader?
     private(set) var issue:Problem?
     private(set) var halted=false
@@ -41,19 +52,24 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         link.report={ [weak self] in self?.report($0) }
     }
     func log(_ s:String) { if test {print(s);fflush(stdout)} }
-    func boot(_ folder:URL,seed:URL) throws {
-        let ram:UInt64 = test ? 2 : (ProcessInfo.processInfo.physicalMemory >= 14*1024*1024*1024 ? 5:3)
+    func boot(_ folder:URL,seed:URL,linux:LinuxFiles?=nil) throws {
+        let ram:UInt64 = test ? 2 : UInt64(Self.guestGiB)
+        guard Self.capabilities.accepts(guestGiB:Int(ram)) else {throw RoomError.blocked}
+        event?(linux == nil ? .efi:.direct)
         // VZ requires a real, writable descriptor. Foundation's nullDevice is a
         // sentinel and cannot be passed as a serial port endpoint.
         if !test {
-            reader=BootReader { [weak self] mark in
+            reader=BootReader(first:{ [weak self] in
+                guard let self,!self.completed,!self.quit else{return}
+                self.event?(.console)
+            }) { [weak self] mark in
                 guard let self,!self.quit,!self.halted,!self.completed else{return}
                 self.marker?(mark)
             }
         }
         guard let sink = test ? FileHandle.standardOutput : reader?.endpoint,
               sink.fileDescriptor >= 0 else {throw RoomError.installation}
-        let config=try Layout.make(folder,seed,output:sink,memory:ram)
+        let config=try Layout.make(folder,seed,output:sink,memory:ram,linux:linux)
         guard Layout.safe(config) else {throw RoomError.blocked}
         link.bootKey=try BootSecret(directory:folder)
         verified=true
@@ -62,6 +78,7 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         vm.delegate=self
         try link.install(vm)
         log("BOOT_REQUEST")
+        event?(.start)
         vm.start { [weak self] result in
             guard let self else {return}
             switch result {
@@ -71,10 +88,11 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
                 self.done()
             case .success:
                 self.log("STARTED")
+                self.event?(.active)
                 self.signalTime = .now
                 if !self.halted && !self.quit {self.started?()}
                 self.timer = Timer.scheduledTimer(withTimeInterval:1,repeats:true){ [weak self] _ in self?.tick() }
-                if self.quit {self.stop()}
+                if self.quit && !self.coordinatedStop {self.stop()}
             }
         }
     }
@@ -82,6 +100,7 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         guard !quit,!halted,!completed else{return}
         signalTime = .now
         guard phase != message else {return}
+        if phase.isEmpty {event?(.first)}
         phase=message
         log("GUEST "+message)
         switch message {
@@ -192,17 +211,23 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
         log("OFF "+reason)
         if !quit {update?("OFF",reason)}
     }
-    func stop(){
+    func stop(coordinated:Bool=false){
+        coordinatedStop=coordinated
         quit=true
         disconnect("Закрытие",issue:nil)
         link.command="STOP"
-        if let machine,machine.canRequestStop {try? machine.requestStop()}
+        if !coordinated,let machine,machine.canRequestStop {try? machine.requestStop()}
     }
     func guestDidStop(_ virtualMachine:VZVirtualMachine) {done()}
     func virtualMachine(_ virtualMachine:VZVirtualMachine,didStopWithError error:Error) {
-        if !quit {issue = .vmStopped}
-        log("VM_STOPPED")
+        terminalError()
         done()
+    }
+    func terminalError(){
+        guard !completed else{return}
+        issue = .vmStopped
+        event?(.stopError)
+        log("VM_STOPPED")
     }
     func done(){
         guard !completed else{return}

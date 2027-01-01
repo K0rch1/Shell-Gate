@@ -25,6 +25,19 @@ enum Asset {
         return digest.finalize().map{String(format:"%02x",$0)}.joined()==expected
     }
 }
+struct LinuxFiles {
+    let kernel:URL
+    let initrd:URL
+    private init(kernel:URL,initrd:URL){self.kernel=kernel;self.initrd=initrd}
+    static func checked(_ directory:URL)throws ->LinuxFiles {
+        let k=directory.appendingPathComponent("linux")
+        let i=directory.appendingPathComponent("initrd")
+        guard Asset.valid(k,"fa845c158b0004c949c9331107059e50ee3869ab0eabc7007e9daab1f6c6a395"),
+              Asset.valid(i,"7a96c75f65a4aea99fa8d1be88bfe9c94ae814dd5cd78e9686345e87d15a372c") else {throw RoomError.badImage}
+        return LinuxFiles(kernel:k,initrd:i)
+    }
+}
+
 enum Layout {
     static func safe(_ c:VZVirtualMachineConfiguration) -> Bool {
         if #available(macOS 15, *), !c.usbControllers.isEmpty {return false}
@@ -32,15 +45,23 @@ enum Layout {
         c.socketDevices[0] is VZVirtioSocketDeviceConfiguration &&
         c.directorySharingDevices.isEmpty && c.audioDevices.isEmpty
     }
-    static func make(_ dir:URL,_ seed:URL,output:FileHandle?,memory:UInt64=4) throws -> VZVirtualMachineConfiguration {
+    static func make(_ dir:URL,_ seed:URL,output:FileHandle?,memory:UInt64=4,linux:LinuxFiles?=nil) throws -> VZVirtualMachineConfiguration {
         let c=VZVirtualMachineConfiguration()
         c.cpuCount=2
         c.memorySize=memory * 1024 * 1024 * 1024
-        let loader=VZEFIBootLoader()
-        let nv=dir.appendingPathComponent("boot.efi")
-        if FileManager.default.fileExists(atPath:nv.path) { loader.variableStore=VZEFIVariableStore(url:nv) }
-        else {loader.variableStore=try VZEFIVariableStore(creatingVariableStoreAt:nv)}
-        c.bootLoader=loader
+        if let linux {
+            // Debian has no NIC. Skip only the guest's wait for one, for this boot.
+            let loader=VZLinuxBootLoader(kernelURL:linux.kernel)
+            loader.initialRamdiskURL=linux.initrd
+            loader.commandLine="root=/dev/vda1 ro rootwait console=hvc0 console=tty0 loglevel=7 systemd.show_status=yes systemd.mask=systemd-networkd-wait-online.service"
+            c.bootLoader=loader
+        } else {
+            let loader=VZEFIBootLoader()
+            let nv=dir.appendingPathComponent("boot.efi")
+            if FileManager.default.fileExists(atPath:nv.path) { loader.variableStore=VZEFIVariableStore(url:nv) }
+            else {loader.variableStore=try VZEFIVariableStore(creatingVariableStoreAt:nv)}
+            c.bootLoader=loader
+        }
         c.entropyDevices=[VZVirtioEntropyDeviceConfiguration()]
         c.memoryBalloonDevices=[VZVirtioTraditionalMemoryBalloonDeviceConfiguration()]
         c.networkDevices=[]
