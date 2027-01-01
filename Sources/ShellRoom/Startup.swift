@@ -29,7 +29,7 @@ enum Problem: String {
     case files="F01", disk="F02", space="F03", busy="F04", diskAccess="F05"
     case vmStart="V01", noGuest="V02", panic="V03", vmStopped="V04", shutdown="V05", isolation="V06"
     case compatibility="V07"
-    case packages="D01", graphics="D02", setup="D03", signals="D04", keyring="D05"
+    case packages="D01", graphics="D02", setup="D03", signals="D04", keyring="D05", filesystem="D06"
     case profile="P01", key="P02", save="P03"
     case verifyTimeout="N01", server="N02", proof="N03", connection="N04", networkChange="N05"
     case downloadSlow="C01", download="C02", install="C03", client="C04", checksum="C05"
@@ -50,6 +50,7 @@ enum Problem: String {
         case .packages: return ("Установка не завершилась","Проверьте место на диске. Не удаляйте частично установленную систему. Покажите агенту последний этап.")
         case .graphics: return ("Рабочий стол не открылся","Debian уже ответил. Проверьте в журнале, дошёл ли запуск до графики и хранилища паролей.")
         case .setup: return ("Не удалось настроить Debian","Посмотрите последний успешный шаг в журнале. Не удаляйте диск, ключи или проекты.")
+        case .filesystem: return ("Ошибка файловой системы Debian","Сеть закрыта. Не запускайте среду повторно. Сохраните отчёт и передайте агенту код D06.")
         case .signals: return ("Среда перестала отвечать","Связь с машиной пропала. Сеть закрыта. Сохраните доступную работу и покажите отчёт агенту.")
         case .keyring: return ("Хранилище недоступно","Агенту нужно проверить наличие локального файла хранилища. Не создавайте новый ключ и не удаляйте диск.")
         case .profile: return ("Файл подключения не принят","Выберите исходный JSON от владельца сервера. Ключи не нужно вставлять в этот файл.")
@@ -166,7 +167,11 @@ struct BootDecoder {
         if s.contains("Linux version ") || s.contains("Booting Linux on physical CPU") {return .kernel}
         if s.contains("Run /init as init process") || s.contains("Trying to unpack rootfs") {return .initrd}
         if s.contains("EXT4-fs (vda1): mounted filesystem") {return .rootDisk}
-        if s.contains("EXT4-fs error") || s.contains("VFS: Unable to mount root fs") {return .diskError}
+        if s.contains("EXT4-fs") || s.contains("Aborting journal") || s.contains("VFS: Unable") {
+            let prefix = #"^\s*(?:<[0-7]>)?(?:\[\s*\d+(?:\.\d+)?\]\s*)?(?:\[\s*[CT]\d+\]\s*)?"#
+            let error = #"(?:EXT4-fs error\b|EXT4-fs \(vda1\): Remounting filesystem read-only|Aborting journal on device vda1\b|VFS: Unable to mount root fs)"#
+            if s.range(of:prefix+error,options:.regularExpression) != nil {return .diskError}
+        }
         if s.contains("Timed out waiting for device") || s.contains("Waiting for root device") {return .deviceWait}
         if s.contains("emergency mode") || s.contains("Emergency Mode") {return .emergency}
         if s.contains("systemd[1]:") && s.contains("cloud-init") {return .cloud}
@@ -251,6 +256,7 @@ final class StartupLog {
     private(set) var saved=false
     private(set) var latestMark:Milestone?
     private var prePanicMark:Milestone?
+    private var beforeDelay:Problem?
     private(set) var space:Int64?
     private(set) var fresh:Bool?
     private(set) var attempt=1
@@ -302,6 +308,7 @@ final class StartupLog {
         observations.removeAll()
         route="не выбрана"
         problem=nil
+        beforeDelay=nil
         latestMark=nil
         prePanicMark=nil
         online=false
@@ -312,6 +319,7 @@ final class StartupLog {
     func move(_ step:Stage) {
         guard watch.step != step || problem != nil else{return}
         problem=nil
+        beforeDelay=nil
         watch.enter(step,at:uptime)
         add(step.title)
         persist()
@@ -336,6 +344,7 @@ final class StartupLog {
     func fail(_ failure:Problem) {
         guard problem != failure else{return}
         online=false
+        if failure == .shutdown {beforeDelay=problem}
         problem=failure
         add(failure.rawValue+" · "+failure.info.0)
         persist()
@@ -357,7 +366,7 @@ final class StartupLog {
         let avail=space.map{String(format:"%.1f ГБ",Double($0)/1e9)} ?? "нет замера"
         let storage=fresh.map{$0 ? "новый":"существующий"} ?? "не проверен"
         var lines=[
-            "Shell Gate VM 0.9.1   ·   Диагностика запуска",
+            "Shell Gate VM 0.9.2   ·   Диагностика запуска",
             "Начало UTC   "+startDate,
             "macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)   ·   Apple Silicon   ·   \(ram) ГБ ОЗУ",
             hostSummary,
@@ -370,6 +379,7 @@ final class StartupLog {
         if let percent=watch.percent {lines.append("Загружено   \(percent) %")}
         if let mark=latestMark {lines.append("Отметка системы   "+mark.rawValue)}
         if let prior=prePanicMark {lines.append("До V03   "+prior.rawValue)}
+        if let prior=beforeDelay,problem == .shutdown {lines.append("До V05   "+prior.rawValue+" · "+prior.info.0)}
         if let p=problem {
             lines+=["","\(p.rawValue)   \(p.info.0)",p.info.1]
         } else if step.limit != nil {lines.append(step.info.2)}
@@ -451,5 +461,6 @@ enum HostEvent:String {
     case confirmed="Выключение подтверждено"
     case stopError="Виртуальная машина завершилась с ошибкой"
     case forced="Пользователь подтвердил принудительную остановку"
+    case holdFailed="Не удалось подтвердить сохранение запрета запуска. Не открывайте диск повторно."
     case forceFailed="Не удалось подтвердить принудительную остановку"
 }

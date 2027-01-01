@@ -1,6 +1,6 @@
-"""Read three fixed metadata ranges on an idle Shell Gate VM 0.9.1 disk.
+"""Read three fixed metadata ranges on an idle Shell Gate VM 0.9.1 or 0.9.2 disk.
 No mounts, filesystem traversal inside the image, repairs, profile or network.
-Run with python3 -ISB. No arguments. Output is limited to fixed categories and counts.
+Run with python3 -ISB. Only --092 selects the isolated 0.9.2 disk. Output is limited to fixed categories and counts.
 """
 import binascii
 import datetime
@@ -101,10 +101,15 @@ def validate(st, directory=False):
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
+def selection(args):
+    require(args in ([], ['--092']), 'Допустим только выбор отдельного диска через --092.')
+    return 'ShellGateVM-092' if args else 'ShellGateVM'
+
+
 def inspect(folder):
     require(sys.platform == 'darwin' and os.getuid() != 0, 'Нужен обычный пользователь macOS.')
     idle()
-    require(folder.name == 'ShellGateVM' and folder.resolve(strict=True) == folder)
+    require(folder.name in ('ShellGateVM', 'ShellGateVM-092') and folder.resolve(strict=True) == folder)
     here = validate(folder.lstat(), True)
     flags = os.O_NOFOLLOW | os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC
     files = []
@@ -147,8 +152,7 @@ def inspect(folder):
 
 if __name__ == '__main__':
     try:
-        require(len(sys.argv) == 1, 'Пути и параметры не принимаются.')
-        print(inspect(Path.home()/'Library'/'Application Support'/'ShellGateVM'))
+        print(inspect(Path.home()/'Library'/'Application Support'/selection(sys.argv[1:])))
     except Refusal as e:
         print(str(e))
         sys.exit(2)

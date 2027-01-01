@@ -65,7 +65,7 @@ import Darwin
                         progressSeen=true
                     }
                     if !signedReport,let text=try? String(contentsOf:disk.appendingPathComponent("Diagnostics/Latest.txt"),encoding:.utf8),
-                       text.contains("Shell Gate VM 0.9.1"),text.contains("Этап"),!text.contains("/Users/"),!text.contains("ssh-") {
+                       text.contains("Shell Gate VM 0.9.2"),text.contains("Этап"),!text.contains("/Users/"),!text.contains("ssh-") {
                         signedReport=true
                         log("PASS automatic local progress report")
                     }

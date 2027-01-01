@@ -20,6 +20,9 @@ for item in guard Disk Secret Probe;do
     files=(Sources/ShellRoom/Layout.swift)
     if [ "$item" = Disk ] || [ "$item" = Secret ];then files+=(Sources/ShellRoom/Workspace.swift);fi
     swiftc "${opts[@]}" "${files[@]}" "Tests/Virtual/$item.swift" -o "$base/test-$item"
+    if [ "$item" = guard ];then
+        codesign --force --sign - --entitlements Resources/Room.entitlements "$base/test-$item"
+    fi
     if [ "$item" = Probe ];then
         python3 -IB Tests/Virtual/assets.py "$base/test-$item"
     else

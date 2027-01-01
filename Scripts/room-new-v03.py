@@ -22,7 +22,7 @@ def inspector():
         if (stat.S_ISREG(st.st_mode) and st.st_size < 32768 and st.st_nlink == 1
                 and not st.st_mode & 0o022 and not p.parent.stat().st_mode & 0o022
                 and hashlib.sha256(p.read_bytes()).hexdigest() ==
-                'bde45337625b401fa56b4fa142f0b2ba7b0c66b02f89ca18b0ac4c90ceeacef2'):
+                '2dcf940f055556dd0440a2bd53d6cbe2ddfc872ef7c8cd4199bdacaea2ca1ddd'):
             return runpy.run_path(str(p))
     except OSError:
         pass

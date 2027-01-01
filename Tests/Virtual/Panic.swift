@@ -13,6 +13,11 @@ import Darwin
             if !ok {print("FAIL \(label)");exit(1)}
         }
         check(feed("install: example "+heading+secret).isEmpty,"ordinary echo mistaken for V03")
+        check(feed("[ 1.5] EXT4-fs (vda1): mounted filesystem").first == .rootDisk,"healthy mount")
+        check(feed("documentation: EXT4-fs error (device vda1): example").isEmpty,"ordinary echo mistaken for disk error")
+        for text in ["EXT4-fs error (device vda1): bad checksum","EXT4-fs (vda1): Remounting filesystem read-only","Aborting journal on device vda1-8.","VFS: Unable to mount root fs on unknown-block(0,0)"] {
+            check(feed("[ 10.1] "+text)==[.diskError],"missing disk error")
+        }
         check(feed("SG_VERIFIED")==[.verified],"package hashes")
         check(feed("Out of memory: Killed process 42").isEmpty,"process exit alone is not V03")
         let cases:[(String,Milestone)]=[
@@ -53,6 +58,15 @@ import Darwin
             log.newAttempt()
             check(!log.text().contains("До V03"),"previous attempt is not current")
         }
+        let log=StartupLog(store:ReportStore(tmp.appendingPathComponent("fault")))
+        log.move(.packages)
+        log.mark(.diskError)
+        guard let fault=Problem(rawValue:"D06") else {print("FAIL D06 missing");exit(2)}
+        log.fail(fault)
+        log.fail(.shutdown)
+        check(log.text().contains("До V05   D06") && log.text().contains("V05   "), "previous failure shown next to V05")
+        log.newAttempt()
+        check(!log.text().contains("До V05   D06"),"no stale cause")
         var disk=BootDecoder()
         let fixture="SG_VERIFIED\n[ 13.1] EXT4-fs error (device vda1): "+secret+"\n[ 13.2] "+heading+"EXT4-fs (device vda1): panic forced after error\n"
         check(disk.consume(Data(fixture.utf8)) == [.verified,.diskError,.panicExt4],"filesystem error before panic")

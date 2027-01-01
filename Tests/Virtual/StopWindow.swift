@@ -8,7 +8,8 @@
 extension RoomWindow {
     func exerciseStop() {
         precondition(dir.lastPathComponent.hasPrefix("stop-lab-"))
-        let delayed=CommandLine.arguments.contains("--late")
+        let disk=CommandLine.arguments.contains("--disk-test")
+        let delayed=disk || CommandLine.arguments.contains("--late")
         let exitDuringStop=CommandLine.arguments.contains("--quit-test")
         var ticks=0
         var injected=false
@@ -22,13 +23,13 @@ extension RoomWindow {
                     precondition(!r.channel.available && r.pending == nil)
                     if !injected && r.machine?.state == .running && log.step == .boot {
                         injected=true
-                        r.halt(.noGuest)
-                        precondition(waitingForStop && log.problem == .noGuest)
+                        if disk {r.receive(.diskError)} else {r.halt(.noGuest)}
+                        precondition(waitingForStop && log.problem == (disk ? .filesystem:.noGuest))
                         var busy=false
                         do {let fd=try Workspace.lock(dir);close(fd)}
                         catch RoomError.busy {busy=true} catch {}
                         precondition(busy)
-                        WindowProbe.log("PASS V02 no second writer")
+                        WindowProbe.log(disk ? "PASS D06 no second writer":"PASS V02 no second writer")
                         if exitDuringStop {
                             leave()
                             precondition(quitting && !permitExit)
@@ -42,6 +43,11 @@ extension RoomWindow {
                             precondition(stopPlan.delayed && log.problem == .shutdown && log.attempt == 1)
                             precondition(mainButton.title=="Запросить остановку" && !mainButton.isHidden)
                             precondition(!forcePending && !r.channel.available)
+                            let original=disk ? "D06":"V02"
+                            precondition(!hint.isHidden && hint.stringValue.contains(original))
+                            precondition(log.text().contains("До V05   "+original))
+                            precondition(stageLabel.stringValue.contains("V05"))
+                            WindowProbe.log("PASS visible "+original+" with V05 in window and journal")
                             WindowProbe.log("PASS V05 recovery controls, no force or restart")
                             mainButton.performClick(nil)
                             precondition(stopPlan.active && !stopPlan.delayed)
@@ -54,7 +60,17 @@ extension RoomWindow {
                         leave()
                     }
                 } else if injected && delayed && !quitting && !stopPlan.active {
-                    precondition(log.attempt==1 && lockFD<0 && title.stringValue=="Машина выключена")
+                    if disk {
+                        precondition(log.attempt==1 && lockFD<0 && !canRetryBoot && log.problem == .filesystem)
+                        precondition(mainButton.title=="Закрыть" && log.text().contains("V05"))
+                        precondition(title.stringValue==Problem.filesystem.info.0 && stageLabel.stringValue.contains("D06"))
+                        restart()
+                        precondition(room==nil && log.attempt==1 && !waitingForStop)
+                        do {_ = try Workspace.existing(dir);fatalError("disk reused")} catch RoomError.filesystem {} catch {fatalError("missing hold")}
+                        WindowProbe.log("PASS D06 survived V05, no boot or retry")
+                    } else {
+                        precondition(log.attempt==1 && lockFD<0 && title.stringValue=="Машина выключена")
+                    }
                     WindowProbe.log("PASS confirmed delayed shutdown without restart")
                     timer.invalidate()
                     leave()

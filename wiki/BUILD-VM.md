@@ -70,14 +70,14 @@ bash Scripts/room-window-test.sh "$build" --fresh
 
 Не добавляйте в Git или выпуск содержимое каталога сборки, временные логи, диски, данные учётных записей и ключи устройств.
 
-## Воспроизведение V02 и V05 в 0.9.1
+## Воспроизведение V02, D06 и V05 в 0.9.2
 
-Для этих проверок начните с пустой папки сборки с именем `release091`. До команд из раздела «Среда сборки» задайте `build="$(mktemp -d)/release091"` и создайте её командой `mkdir -m 700 "$build"`. Выполните подготовку и сборку, сохранив это значение build. Подготовьте в ней файл old09.iso из Contents/Resources/seed.iso проверенной тестовой 0.9.0. Личные диски и резервные папки не подходят.
+Для этих проверок начните с пустой папки сборки с именем `release092`. До команд из раздела «Среда сборки» задайте `build="$(mktemp -d)/release092"` и создайте её командой `mkdir -m 700 "$build"`. Выполните подготовку и сборку, сохранив это значение build. Подготовьте в ней файл old09.iso из Contents/Resources/seed.iso проверенной тестовой 0.9.0. Личные диски и резервные папки не подходят.
 
 ```bash
 set -euo pipefail
 umask 077
-test "$(basename "$build")" = release091
+test "$(basename "$build")" = release092
 test "$(shasum -a 256 "$build/old09.iso" | cut -d' ' -f1)" = ed26a72c680608ba6e8e48cbc2adb942f57a33b4fb10e46af562d7cc6c89f166
 python3 -IB Scripts/room-kernel.py "$build"
 swiftc -swift-version 5 -target arm64-apple-macosx14.0 -module-cache-path "$build/fast" -I "$build/lib" \
@@ -99,3 +99,30 @@ python3 -IB Tests/Virtual/recovery.py
 ```
 
 FirstSignal запускает гостя без подключения к серверу. Сценарий остановки работает с клонами выключенной тестовой машины. В тестовой сборке он инициирует V02 и управляет моментом проверки V05. Отдельно проверяются позднее подтверждение, единственный резервный запуск и отмена повтора при выходе. Проверка восстановления каталогов использует временные данные. [Результаты 0.9.1](RESULTS-0.9.1.md).
+
+## Проверка отдельного диска 0.9.2
+
+Для проверки установки из поставляемого образа используйте только временную папку разработчика `release092`. Соберите стенд `standcheck` по образцу выше. Проверьте подпись и суммы образа. Сравните содержимое `Contents/Resources` в подключённом только для чтения DMG с артефактами сборки. На стенд идут четыре одинаковых файла из DMG — linux, initrd, base.tar.xz, seed.iso.
+
+```bash
+set -euo pipefail
+umask 077
+test "$(basename "$build")" = release092
+name="$build/stand-shipped"
+mkdir -m 700 "$name"
+tar -xSf "$build/base.tar.xz" -C "$name" disk.raw
+chmod 600 "$name/disk.raw"
+python3 -IB -c 'import sys,os;os.truncate(sys.argv[1],10*1024**3)' "$name/disk.raw"
+touch "$name/disk.lock"
+for attempt in 1 2; do
+    "$build/standcheck" "$name" "$build/seed.iso" --ready --direct
+done
+home="$(cd "$build" && pwd -P)/temporary-home"
+mkdir -m 700 "$home"
+mkdir -p "$home/Library/Application Support"
+cp -Rc "$name" "$home/Library/Application Support/ShellGateVM-092"
+HOME="$home" python3 -ISB Scripts/room-v03.py --092
+for t in v03 fresh_v03 recovery n02; do python3 -ISB "Tests/Virtual/$t.py"; done
+```
+
+Не запускайте проверку метаданных одновременно с оконными тестами. Проверка прекращается при работающем ShellRoom. Сценарий `room-stop-test.sh` использует отдельные копии stand-previous. В сценарии D06 в активную машину передаётся событие приложения, время ожидания сдвигается на 31 секунду. Требуются оба кода в окне и отчёте, подтверждение остановки, снятие блокировки записи и запрет нового запуска. Настоящие ошибки диска не создаются.

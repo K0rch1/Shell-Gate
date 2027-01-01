@@ -90,7 +90,7 @@ import UniformTypeIdentifiers
     #if WINDOW_TEST
     private let dir=URL(fileURLWithPath:CommandLine.arguments[1])
     #else
-    private let dir=Room.support.appendingPathComponent("ShellGateVM")
+    private let dir=Workspace.current(Room.support)
     #endif
     private func action(_ button:NSButton,_ label:String,_ sel:Selector){
         button.title=label
@@ -473,7 +473,11 @@ import UniformTypeIdentifiers
              retry ? "Ждём выключения Debian. После подтверждения один раз запустим тот же диск через EFI." :
                      "Ждём подтверждения выключения. Диск остаётся за этой машиной.")
         log.event(.waiting)
-        if lastStopError == .noGuest {
+        if lastStopError == .filesystem {
+            show("Ошибка файловой системы Debian","Сеть закрыта. Ждём штатного выключения. Диск не будет перезапущен.")
+            hint.isHidden=false
+            hint.stringValue="D06  ·  Сохраните журнал для проверки диска"
+        } else if lastStopError == .noGuest {
             hint.isHidden=false
             hint.stringValue="V02  ·  Служба Debian не ответила за пять минут"
         }
@@ -502,6 +506,10 @@ import UniformTypeIdentifiers
         guard let vm=room?.machine,stopPlan.delayed else{return}
         canRetryBoot=false
         problem(.shutdown)
+        if let prior=lastStopError {
+            hint.isHidden=false
+            hint.stringValue="До V05   "+prior.rawValue+"  ·  "+prior.info.0
+        }
         action(mainButton,"Запросить остановку",#selector(requestAgain))
         if vm.canStop {action(altButton,"Выключить…",#selector(offerForceStop))}
     }
@@ -626,6 +634,7 @@ import UniformTypeIdentifiers
                 if fd>=0 {close(fd)}
                 let issue:Problem
                 switch error {
+                case RoomError.filesystem:issue = .filesystem
                 case RoomError.busy:issue = .busy
                 case RoomError.badImage:issue = .files
                 default:issue=fault
@@ -684,6 +693,14 @@ import UniformTypeIdentifiers
             window.makeFirstResponder(display)
         case "OFF":
             if let error=room.issue {
+                if error == .filesystem {
+                    canRetryBoot=false
+                    if let mark=room.diskFault {log.mark(mark)}
+                    log.fail(error)
+                    do {try Workspace.flagDisk(dir)} catch {log.event(.holdFailed)}
+                    startStop(retry:false)
+                    return
+                }
                 log.fail(error)
                 if error == .noGuest && !shown && room.halted {
                     let retry=StopPlan.retryAllowed(attempt:log.attempt,ready:room.ready)
@@ -765,7 +782,10 @@ import UniformTypeIdentifiers
             DispatchQueue.main.async {NSApp.terminate(nil)}
             return
         }
-        if retry {
+        if lastStopError == .filesystem {
+            canRetryBoot=false
+            problem(.filesystem)
+        } else if retry {
             fallback = lastStopError == .noGuest && !fallback
             log.newAttempt()
             DispatchQueue.main.async { [weak self] in self?.prepare() }

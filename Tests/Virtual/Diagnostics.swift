@@ -56,7 +56,7 @@ import Darwin
         for _ in 0..<200 {d.mark(.packages)}
         d.fail(.noGuest)
         let report=try String(contentsOf:failure,encoding:.utf8)
-        precondition(report.contains(Problem.noGuest.rawValue) && report.contains("0.9.1"))
+        precondition(report.contains(Problem.noGuest.rawValue) && report.contains("0.9.2"))
         precondition(report.utf8.count<16_384 && !report.contains("/Users/") && !report.contains("secret") && !report.contains("192.0.2.111"))
         let before=try Data(contentsOf:latest)
         precondition(!before.isEmpty)

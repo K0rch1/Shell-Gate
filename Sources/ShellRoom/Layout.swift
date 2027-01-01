@@ -3,13 +3,14 @@ import Virtualization
 import CryptoKit
 
 enum RoomError: Error, LocalizedError {
-    case badImage, blocked, installation, offline, busy
+    case badImage, blocked, installation, offline, busy, filesystem
     var errorDescription:String? {
         switch self {
         case .badImage: return "Проверка файлов не пройдена. Верните исходную сборку."
         case .blocked: return "Не удалось подтвердить изоляцию. Запуск остановлен."
         case .installation: return "Не удалось подготовить рабочую среду. Проверьте свободное место и повторите запуск."
         case .offline: return "Соединение закрыто."
+        case .filesystem: return "После ошибки Linux диск оставлен для проверки."
         case .busy: return "Этот диск уже используется. Закройте другое окно Shell Gate VM."
         }
     }
@@ -71,8 +72,11 @@ enum Layout {
         c.graphicsDevices=[screen]
         c.keyboards=[VZUSBKeyboardConfiguration()]
         c.pointingDevices=[VZUSBScreenCoordinatePointingDeviceConfiguration()]
-        let disk=try VZDiskImageStorageDeviceAttachment(url:dir.appendingPathComponent("disk.raw"),readOnly:false)
-        let media=try VZDiskImageStorageDeviceAttachment(url:seed,readOnly:true)
+        // Keep host caching explicit on Apple Silicon. Never weaken flush semantics.
+        let disk=try VZDiskImageStorageDeviceAttachment(url:dir.appendingPathComponent("disk.raw"),readOnly:false,
+                                                        cachingMode:.cached,synchronizationMode:.full)
+        let media=try VZDiskImageStorageDeviceAttachment(url:seed,readOnly:true,
+                                                         cachingMode:.cached,synchronizationMode:.full)
         c.storageDevices=[VZVirtioBlockDeviceConfiguration(attachment:disk),VZVirtioBlockDeviceConfiguration(attachment:media)]
         if let output {
             guard output.fileDescriptor >= 0 else {throw RoomError.installation}

@@ -3,6 +3,22 @@ import GateCore
 
 @main struct BeforeReady {
     static func main() throws {
+        for ready in [false,true] {
+            let vm=try Room(URL(fileURLWithPath:"Resources/PortGuard.sb"))
+            vm.ready=ready
+            vm.pending=UUID()
+            vm.receive(.rootDisk)
+            precondition(!vm.halted && vm.wants && vm.pending != nil)
+            vm.receive(.diskError)
+            vm.report("READY")
+            vm.tick()
+            guard vm.halted && !vm.wants && !vm.ready && vm.pending==nil &&
+                  !vm.channel.available && vm.issue?.rawValue=="D06" else {
+                print("FAIL filesystem error ignored")
+                exit(2)
+            }
+        }
+        print("PASS filesystem error cancels pending work before and after readiness")
         let run = try Room(URL(fileURLWithPath: "Resources/PortGuard.sb"))
         var stopped = false
         run.update = { state,_ in if state == "OFF" { stopped = true } }

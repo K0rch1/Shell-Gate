@@ -76,6 +76,16 @@ class Checks(unittest.TestCase):
             self.assertIn('ошибок 0',text)
             self.assertNotIn(str(self.root),text)
             self.assertEqual(self.disk.stat().st_mtime_ns,st.st_mtime_ns)
+    def test_explicit_092(self):
+        self.assertEqual(probe.selection([]),'ShellGateVM')
+        self.assertEqual(probe.selection(['--092']),'ShellGateVM-092')
+        for args in [['../other'],['--092','--092'],['--092','/tmp'],['--091']]:
+            with self.assertRaises(probe.Refusal):
+                probe.selection(args)
+        self.home=self.home.rename(self.root/'ShellGateVM-092')
+        self.assertIn('ошибок 0',self.inspect())
+        self.home=self.home.rename(self.root/'ShellGateVM-other')
+        self.denied()
     def test_errors(self):
         for n,label in [(2,'EIO'),(3,'ENOMEM'),(4,'EFSBADCRC'),(5,'EFSCORRUPTED'),(6,'ENOSPC'),(251,'неизвестно')]:
             self.write_image(code=n,errors=1,flags=2,replay=True)

@@ -36,6 +36,17 @@ final class BootSecret: @unchecked Sendable {
 enum Workspace {
     static let size:UInt64=10*1024*1024*1024
     static let fm=FileManager.default
+    // A separate data directory, never an in-place upgrade of a suspect image.
+    static func current(_ root:URL)->URL {root.appendingPathComponent("ShellGateVM-092")}
+    static func flagDisk(_ dir:URL)throws {
+        let fd=open(dir.appendingPathComponent("disk.fault").path,O_CREAT|O_WRONLY|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0o600)
+        if fd<0 {
+            if errno == EEXIST {return}
+            throw RoomError.installation
+        }
+        defer {close(fd)}
+        guard fsync(fd)==0 else {throw RoomError.installation}
+    }
     static func prepare(_ dir:URL) throws {
         try fm.createDirectory(at:dir,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
         let attrs=try fm.attributesOfItem(atPath:dir.path)
@@ -52,6 +63,9 @@ enum Workspace {
     static func existing(_ dir:URL)throws->Bool {
         let disk=dir.appendingPathComponent("disk.raw")
         var st=stat()
+        guard lstat(dir.appendingPathComponent("disk.fault").path,&st) != 0,errno == ENOENT else {
+            throw RoomError.filesystem
+        }
         guard lstat(disk.path,&st)==0 else {
             if errno==ENOENT {return false}
             throw RoomError.installation

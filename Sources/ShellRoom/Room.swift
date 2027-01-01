@@ -63,8 +63,7 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
                 guard let self,!self.completed,!self.quit else{return}
                 self.event?(.console)
             }) { [weak self] mark in
-                guard let self,!self.quit,!self.halted,!self.completed else{return}
-                self.marker?(mark)
+                self?.receive(mark)
             }
         }
         guard let sink = test ? FileHandle.standardOutput : reader?.endpoint,
@@ -95,6 +94,16 @@ final class Room:NSObject,VZVirtualMachineDelegate,@unchecked Sendable {
                 if self.quit && !self.coordinatedStop {self.stop()}
             }
         }
+    }
+    private(set) var diskFault:Milestone?
+    func receive(_ mark:Milestone) {
+        guard !quit,!halted,!completed else{return}
+        if mark == .diskError || mark == .panicExt4 || mark == .panicRoot {
+            diskFault=mark
+            halt(.filesystem) // revoke before storing or rendering a fault
+            return
+        }
+        marker?(mark)
     }
     func report(_ message:String) {
         guard !quit,!halted,!completed else{return}

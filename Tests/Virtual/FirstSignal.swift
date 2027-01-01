@@ -6,7 +6,7 @@ import Darwin
 @main struct FirstSignal {
     static func main() throws {
         let dir=URL(fileURLWithPath:CommandLine.arguments[1])
-        guard dir.lastPathComponent.hasPrefix("stand-") && dir.deletingLastPathComponent().lastPathComponent=="release091" else {exit(3)}
+        guard dir.lastPathComponent.hasPrefix("stand-") && ["release091","release092"].contains(dir.deletingLastPathComponent().lastPathComponent) else {exit(3)}
         let host=try Room(URL(fileURLWithPath:"Resources/PortGuard.sb"))
         host.wants=false
         let direct=CommandLine.arguments.contains("--direct")
@@ -38,7 +38,7 @@ import Darwin
             RunLoop.main.run(until:Date(timeIntervalSinceNow:0.15))
             if !waitReady && now()>=150 && !host.quit {host.stop()}
         }
-        guard done,got,!host.channel.available else {line("FAIL missing status or shutdown");exit(4)}
+        guard host.diskFault==nil,!marks.contains(.diskError), !marks.contains(where:{$0.isPanic}),done,got,!host.channel.available else {line("FAIL missing status or shutdown");exit(4)}
         if direct && !marks.contains(.kernel) && !marks.contains(.initSystem) {
             line("FAIL no early Linux or systemd event")
             exit(5)
