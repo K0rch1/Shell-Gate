@@ -431,7 +431,7 @@ import UniformTypeIdentifiers
         log.mark(mark)
         // Console events are informational, never proof of network readiness.
         if !room.ready && log.problem==nil {
-            if mark == .panic {room.halt(.panic);return}
+            if mark.isPanic {room.halt(.panic);return}
             if mark == .mediaError {room.halt(.disk);return}
             if [.packages,.unpacked,.verified].contains(mark) && log.step != .desktop {stage(.packages)}
             if [.base,.metadata,.graphics,.secrets].contains(mark) {stage(.desktop)}

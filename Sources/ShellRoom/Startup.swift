@@ -117,7 +117,20 @@ enum Milestone:String,CaseIterable {
     case secrets="Хранилище рабочего стола готово"
     case installer="Клиент загружен и проверен"
     case installed="Установка клиента завершена"
-    case panic="Получен сигнал об ошибке ядра"
+    case panic="Ошибка ядра Linux, категория не определена"
+    case panicExt4="Ядро остановлено после ошибки ext4"
+    case panicMemory="Ядро сообщило о нехватке памяти в гостевой системе"
+    case panicInit="Завершился основной процесс Linux"
+    case panicRoot="Linux не смог подключить корневую файловую систему"
+    case panicSError="Аппаратное исключение SError в гостевой системе"
+    case panicException="Критическое исключение ядра Linux"
+    case panicLockup="Ядро сообщило о зависании"
+    var isPanic:Bool {
+        switch self {
+        case .panic,.panicExt4,.panicMemory,.panicInit,.panicRoot,.panicSError,.panicException,.panicLockup:return true
+        default:return false
+        }
+    }
     case mediaError="Носитель не удалось подключить"
 }
 // Raw Linux output can include private information. Only these fixed observations leave the reader.
@@ -131,9 +144,24 @@ struct BootDecoder {
         "METADATA_OK":.metadata, "DISPLAY_OK":.graphics, "SG_KEYRING_READY":.secrets,
         "CHECKED_PACKAGE":.installer, "INSTALLED_PACKAGE":.installed, "SG_MEDIA_ERROR":.mediaError
     ]
+    // Only a printk header or its closing banner can signal a panic.
+    // Ignore arbitrary quotes from tools. No reason string is ever retained.
+    private func panic(_ line:String)->Milestone? {
+        guard line.contains("Kernel panic - not syncing:"),
+              let header=line.range(of:#"^\s*(?:<[0-7]>)?(?:\[\s*\d+(?:\.\d+)?\]\s*)?(?:\[\s*[CT]\d+\]\s*)?(?:---\[ end )?Kernel panic - not syncing:\s*"#,options:.regularExpression) else{return nil}
+        let detail=line[header.upperBound...]
+        if detail.hasPrefix("EXT4-fs (device ") && detail.contains("panic forced after error") {return .panicExt4}
+        if detail.hasPrefix("Out of memory") || detail.hasPrefix("System is deadlocked on memory") {return .panicMemory}
+        if detail.hasPrefix("Attempted to kill init!") {return .panicInit}
+        if detail.hasPrefix("VFS: Unable to mount root fs") {return .panicRoot}
+        if detail.hasPrefix("Asynchronous SError") {return .panicSError}
+        if detail.contains("Fatal exception") {return .panicException}
+        if detail.hasPrefix("softlockup:") || detail.hasPrefix("hard LOCKUP") || detail.hasPrefix("hung_task:") {return .panicLockup}
+        return .panic
+    }
     private func decode(_ s:String)->Milestone? {
         if let event=Self.markers[s] {return event}
-        if s.contains("Kernel panic - not syncing:") {return .panic}
+        if let issue=panic(s) {return issue}
         if s.contains("EFI stub: Booting Linux") {return .firmware}
         if s.contains("Linux version ") || s.contains("Booting Linux on physical CPU") {return .kernel}
         if s.contains("Run /init as init process") || s.contains("Trying to unpack rootfs") {return .initrd}
@@ -149,7 +177,8 @@ struct BootDecoder {
         var result=[Milestone]()
         for b in data {
             if b==10 || b==13 {
-                if !discard && !line.isEmpty,let item=decode(String(decoding:line,as:UTF8.self)),sent.insert(item).inserted {
+                if !discard && !line.isEmpty,let item=decode(String(decoding:line,as:UTF8.self)),
+                   (!item.isPanic || !sent.contains(where: { $0.isPanic })),sent.insert(item).inserted {
                     result.append(item)
                 }
                 line.removeAll(keepingCapacity:true)
@@ -221,6 +250,7 @@ final class StartupLog {
     private(set) var problem:Problem?
     private(set) var saved=false
     private(set) var latestMark:Milestone?
+    private var prePanicMark:Milestone?
     private(set) var space:Int64?
     private(set) var fresh:Bool?
     private(set) var attempt=1
@@ -273,6 +303,7 @@ final class StartupLog {
         route="не выбрана"
         problem=nil
         latestMark=nil
+        prePanicMark=nil
         online=false
         watch=LaunchWatch()
         add("Повторный запуск · \(attempt)")
@@ -287,6 +318,7 @@ final class StartupLog {
     }
     func mark(_ mark:Milestone) {
         guard problem==nil,latestMark != mark else{return}
+        if mark.isPanic {prePanicMark=latestMark}
         latestMark=mark
         add(mark.rawValue)
         persist()
@@ -337,6 +369,7 @@ final class StartupLog {
         ]
         if let percent=watch.percent {lines.append("Загружено   \(percent) %")}
         if let mark=latestMark {lines.append("Отметка системы   "+mark.rawValue)}
+        if let prior=prePanicMark {lines.append("До V03   "+prior.rawValue)}
         if let p=problem {
             lines+=["","\(p.rawValue)   \(p.info.0)",p.info.1]
         } else if step.limit != nil {lines.append(step.info.2)}

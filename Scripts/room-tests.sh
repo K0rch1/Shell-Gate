@@ -8,7 +8,7 @@ for file in Guest/*.sh Scripts/room-*.sh;do bash -n "$file";done
 for t in portal gueststate download observe;do python3 -IB "Tests/Virtual/$t.py";done
 python3 -IB Tests/Virtual/metadata.py "$base"
 opts=(-swift-version 5 -target arm64-apple-macosx14.0 -module-cache-path "$base/fast" -I "$base/lib")
-for item in Diagnostics Recovery BeforeReady; do
+for item in Diagnostics Recovery Panic BeforeReady; do
     files=(Sources/ShellRoom/Startup.swift)
     if [ "$item" = BeforeReady ];then
         files+=(Sources/ShellRoom/{Layout,VSocket,Room,Workspace}.swift "$base/lib/core.o" "$base/lib/sock.o")
